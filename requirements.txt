@@ -1,0 +1,22 @@
+scapy>=2.5.0
+scikit-learn>=1.3.0
+pandas>=2.0.0
+numpy>=1.24.0
+requests>=2.31.0
+tqdm>=4.65.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scipy>=1.11.0
+tabulate>=0.9.0
+xgboost>=2.0.0
+lightgbm>=4.0.0
+anthropic>=1.0.0,<2
+openai>=1.0.0
+beautifulsoup4>=4.12.0
+
+# Compact mode: embedding-based few-shot retrieval (optional but recommended)
+# Falls back to sklearn cosine-NN on raw features if not installed.
+sentence-transformers>=2.7.0
+
+# Prompt token accounting
+tiktoken>=0.7.0

@@ -1,0 +1,72 @@
+# Python environments and caches
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+.envrc
+.netrc
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Raw traffic, databases, and model-ready datasets
+data/
+mnt/
+backup_result/
+*.pcap
+*.pcap.*
+*.pcapng
+*.pcapng.*
+*.binetflow
+*.binetflow.*
+*.db
+*.db.*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+*.parquet
+*.feather
+
+# Full experiment outputs and provider journals
+results/*
+!results/published/
+!results/published/**
+*.journal.jsonl
+*.partial.json
+
+# Archives and local logs
+*.zip
+*.tar
+*.tar.*
+*.tgz
+*.xz
+results-console-output*
+results-phase*-output*
+*.log
+*.aux
+*.out
+*.synctex.gz
+
+# Editor, OS, and local agent metadata
+.DS_Store
+.idea/
+.vscode/
+.agents/
+tmp*/

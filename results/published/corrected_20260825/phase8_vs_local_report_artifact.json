@@ -1,0 +1,1138 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Corrected Phase 8: Bounded Packet Prefixes versus Local Random Forest",
+    "description": "Exact same-session comparison of blind hosted LLM packet-prefix decisions and a supervised local RF control.",
+    "generatedAt": "2026-08-24T22:31:02Z",
+    "cards": [
+      {
+        "id": "rf",
+        "description": "Supervised RF on each 200-session prefix cohort.",
+        "dataset": "headline",
+        "filter": {
+          "key": "rf"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "RF balanced accuracy",
+            "field": "value",
+            "format": "percent"
+          },
+          {
+            "label": "Positive F1",
+            "field": "secondary",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "gpt",
+        "description": "Best GPT prefix condition, up to five packet rows.",
+        "dataset": "headline",
+        "filter": {
+          "key": "gpt"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "GPT best prefix BA",
+            "field": "value",
+            "format": "percent"
+          },
+          {
+            "label": "Specificity",
+            "field": "secondary",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "sonnet",
+        "description": "Best Sonnet pooled prefix condition, up to 50 rows.",
+        "dataset": "headline",
+        "filter": {
+          "key": "sonnet"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "Sonnet best prefix BA",
+            "field": "value",
+            "format": "percent"
+          },
+          {
+            "label": "Positive F1",
+            "field": "secondary",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "availability",
+        "description": "Only nine fixed-cohort records reach the 50-row cap.",
+        "dataset": "headline",
+        "filter": {
+          "key": "availability"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "Reaching 50 rows",
+            "field": "value",
+            "format": "percent"
+          },
+          {
+            "label": "Record count",
+            "field": "count",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "phase8_ba",
+        "title": "RF dominates pooled prefix discrimination",
+        "subtitle": "Each LLM bar is the mean of three calls on the same 200 records; RF is deterministic.",
+        "type": "bar",
+        "dataset": "performance",
+        "sourceId": "corrected_comparisons_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {
+            "field": "prefix",
+            "type": "nominal",
+            "label": "Prefix"
+          },
+          "y": {
+            "field": "balanced_accuracy",
+            "type": "quantitative",
+            "label": "Balanced Accuracy",
+            "format": "percent"
+          },
+          "color": {
+            "field": "system",
+            "type": "nominal",
+            "label": "System"
+          },
+          "tooltip": [
+            {
+              "field": "f1_positive",
+              "type": "quantitative",
+              "label": "Positive F1",
+              "format": "percent"
+            },
+            {
+              "field": "specificity",
+              "type": "quantitative",
+              "label": "Specificity",
+              "format": "percent"
+            },
+            {
+              "field": "policy_positive_recall",
+              "type": "quantitative",
+              "label": "Positive recall",
+              "format": "percent"
+            }
+          ]
+        },
+        "layout": "full"
+      },
+      {
+        "id": "phase8_operating",
+        "title": "The hosted models occupy opposite operating points",
+        "subtitle": "GPT is high-recall/low-specificity; Sonnet is high-specificity/low-recall.",
+        "type": "bar",
+        "dataset": "performance",
+        "sourceId": "corrected_comparisons_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {
+            "field": "prefix",
+            "type": "nominal",
+            "label": "Prefix"
+          },
+          "y": {
+            "field": "predicted_positive_rate",
+            "type": "quantitative",
+            "label": "Predicted Positive Rate",
+            "format": "percent"
+          },
+          "color": {
+            "field": "system",
+            "type": "nominal",
+            "label": "System"
+          },
+          "tooltip": [
+            {
+              "field": "specificity",
+              "type": "quantitative",
+              "label": "Specificity",
+              "format": "percent"
+            },
+            {
+              "field": "policy_positive_recall",
+              "type": "quantitative",
+              "label": "Positive recall",
+              "format": "percent"
+            }
+          ]
+        },
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "phase8_detail",
+        "title": "Exact pooled prefix results",
+        "subtitle": "All cells use the same 200 sessions; LLM values average three API replicates.",
+        "dataset": "performance",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "balanced_accuracy",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "prefix",
+            "label": "Observation",
+            "type": "text"
+          },
+          {
+            "field": "system",
+            "label": "System",
+            "type": "text"
+          },
+          {
+            "field": "balanced_accuracy",
+            "label": "Balanced accuracy",
+            "format": "percent"
+          },
+          {
+            "field": "specificity",
+            "label": "Specificity",
+            "format": "percent"
+          },
+          {
+            "field": "policy_positive_recall",
+            "label": "Positive recall",
+            "format": "percent"
+          },
+          {
+            "field": "f1_positive",
+            "label": "Positive F1",
+            "format": "percent"
+          }
+        ],
+        "layout": "full"
+      },
+      {
+        "id": "phase8_availability",
+        "title": "How often the requested prefix exists",
+        "subtitle": "Short records saturate and remain in later up-to-N conditions.",
+        "dataset": "availability",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "prefix",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "prefix",
+            "label": "Observation",
+            "type": "text"
+          },
+          {
+            "field": "reaches_budget_count",
+            "label": "Reaching N",
+            "format": "number"
+          },
+          {
+            "field": "reaches_budget_rate",
+            "label": "Reaching N rate",
+            "format": "percent"
+          },
+          {
+            "field": "reaches_negative",
+            "label": "Negative reaching N",
+            "format": "number"
+          },
+          {
+            "field": "reaches_positive",
+            "label": "Positive reaching N",
+            "format": "number"
+          }
+        ],
+        "layout": "full"
+      }
+    ],
+    "sources": [
+      {
+        "id": "corrected_comparisons_sql",
+        "label": "Corrected experiment comparison extraction",
+        "path": "results/report_sources/corrected_research_comparisons_20260825.sql"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Corrected Phase 8: Bounded Packet Prefixes versus Local Random Forest"
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Technical Summary\n\nThe supervised RF control reaches **90.0% balanced accuracy** at every prefix budget, while the best hosted-model prefix reaches **54.3%** for GPT and **50.5%** for Sonnet. The gap is large, but the paired errors reveal a useful asymmetry: GPT recovers all 20 Hancitor positives missed by RF, then loses accuracy through extensive false positives. Sonnet never corrects an RF error on this subset.\n\nThe prefix curve does not improve with more serialized rows. GPT falls from 54.3% to 48.8% as specificity collapses from 12% to 2%; Sonnet stays near chance and predicts almost everything negative until the largest budget. This is a strong negative result for blind raw-prefix prompting, not evidence that packet evidence itself lacks value."
+      },
+      {
+        "id": "cards",
+        "type": "metric-strip",
+        "cardIds": [
+          "rf",
+          "gpt",
+          "sonnet",
+          "availability"
+        ]
+      },
+      {
+        "id": "design",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Experimental Design\n\nThe comparison fixes 200 sessions: 40 from each held-out capture and 20 per proxy label in every fold. Phase 8 serializes the first **up to** 5, 10, 20, or 50 packet rows using the five minimal fields. The LLM sees neither the requested cap nor whether the extracted record ended. RF uses supervised training-fold data and observed-prefix aggregates, while both hosted LLMs are blind zero-shot conditions. The comparison therefore evaluates pipelines, not intrinsic model capacity."
+      },
+      {
+        "id": "performance_intro",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Pooled Discrimination\n\nRF is perfect on four captures and fails all Hancitor positives, producing 90% pooled accuracy. GPT trades the opposite way on Hancitor: it catches those positives but its positive prediction rate rises above 92% throughout the curve. Sonnet is strongly conservative. The operating-point plot makes these mechanisms visible; accuracy alone would obscure them."
+      },
+      {
+        "id": "chart1",
+        "type": "chart",
+        "chartId": "phase8_ba",
+        "layout": "full"
+      },
+      {
+        "id": "table1",
+        "type": "table",
+        "tableId": "phase8_detail",
+        "layout": "full"
+      },
+      {
+        "id": "operating_intro",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Failure Mode and Prefix Saturation\n\nAt 10 rows, 105 of 200 extracted records have already ended; at 20 rows, 156 have ended; at 50 rows, **191 have ended** and only nine positive records actually contribute 50 rows. The later conditions are therefore not exact-N cohorts. The 20\u219250 evidence-change result is based on only 36 sessions and cannot carry a general late-record claim."
+      },
+      {
+        "id": "chart2",
+        "type": "chart",
+        "chartId": "phase8_operating",
+        "layout": "full"
+      },
+      {
+        "id": "table2",
+        "type": "table",
+        "tableId": "phase8_availability",
+        "layout": "full"
+      },
+      {
+        "id": "robustness",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Robustness and Paper Finding\n\nAcross folds, RF has median balanced accuracy 100% but a 50% minimum; its aggregate strength is capture-dependent. GPT's best-prefix fold range is 50.0\u201360.8%, and Sonnet's pooled-best N=50 range is 45.8\u201360.0%. All 4,800 hosted decisions are terminal-valid.\n\n**Paper-ready finding:** supervised RF is substantially stronger on this bounded-prefix task, yet its complete Hancitor miss exposes a capture-specific generalization failure consistent with shortcut learning; GPT's high-recall policy recovers those positives at the cost of many false positives. Adding raw packet rows does not reliably improve blind LLM discrimination. Call this bounded extracted-record-prefix sensitivity, not online time-to-alert."
+      },
+      {
+        "id": "definitions_scope",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Definitions, Robustness, and Scope\n\nBalanced accuracy is the mean of specificity and policy-positive recall; positive-class F1 treats the audited policy-positive label as the positive class. Labels implement the infected-host/time policy proxy rather than forensic connection-level attribution. API replicates are repeated calls on the same held-out sessions, not independent samples, so comparisons are descriptive and paired rather than iid significance tests. Equal-cluster weighting and common-support subsets are post-hoc outcome sensitivities and do not retrain the models. Wherever Phase 8 appears, its conditions are up-to-N extracted-record-prefix sensitivities, not exact-N online stopping or time-to-alert measurements."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-24T22:31:02Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "key": "rf",
+          "value": 0.9,
+          "secondary": 0.8888888888888888
+        },
+        {
+          "key": "gpt",
+          "value": 0.5433333333333333,
+          "secondary": 0.12
+        },
+        {
+          "key": "sonnet",
+          "value": 0.505,
+          "secondary": 0.12903000254258837
+        },
+        {
+          "key": "availability",
+          "value": 0.045,
+          "count": 9
+        }
+      ],
+      "performance": [
+        {
+          "prefix": "Up to 5",
+          "prefix_packets": 5,
+          "system": "Local RF",
+          "system_family": "Supervised local",
+          "balanced_accuracy": 0.9,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.8,
+          "f1_positive": 0.8888888888888888,
+          "predicted_positive_rate": 0.4,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "prefix_packets": 10,
+          "system": "Local RF",
+          "system_family": "Supervised local",
+          "balanced_accuracy": 0.9,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.8,
+          "f1_positive": 0.8888888888888888,
+          "predicted_positive_rate": 0.4,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "prefix_packets": 20,
+          "system": "Local RF",
+          "system_family": "Supervised local",
+          "balanced_accuracy": 0.9,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.8,
+          "f1_positive": 0.8888888888888888,
+          "predicted_positive_rate": 0.4,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "prefix_packets": 50,
+          "system": "Local RF",
+          "system_family": "Supervised local",
+          "balanced_accuracy": 0.9,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.8,
+          "f1_positive": 0.8888888888888888,
+          "predicted_positive_rate": 0.4,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "prefix_packets": 5,
+          "system": "GPT-5.6 Sol",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.5433333333333333,
+          "specificity": 0.12,
+          "policy_positive_recall": 0.9666666666666667,
+          "f1_positive": 0.6791532822666996,
+          "predicted_positive_rate": 0.9233333333333335,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "prefix_packets": 10,
+          "system": "GPT-5.6 Sol",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.5066666666666667,
+          "specificity": 0.043333333333333335,
+          "policy_positive_recall": 0.9700000000000001,
+          "f1_positive": 0.6628742144206061,
+          "predicted_positive_rate": 0.9633333333333334,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "prefix_packets": 20,
+          "system": "GPT-5.6 Sol",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.03,
+          "policy_positive_recall": 0.9700000000000001,
+          "f1_positive": 0.6598535567405651,
+          "predicted_positive_rate": 0.9700000000000001,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "prefix_packets": 50,
+          "system": "GPT-5.6 Sol",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.4883333333333333,
+          "specificity": 0.02,
+          "policy_positive_recall": 0.9566666666666667,
+          "f1_positive": 0.6515544225584359,
+          "predicted_positive_rate": 0.9683333333333333,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "prefix_packets": 5,
+          "system": "Claude Sonnet 5",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.48333333333333334,
+          "specificity": 0.9666666666666667,
+          "policy_positive_recall": 0.0,
+          "f1_positive": 0.0,
+          "predicted_positive_rate": 0.016666666666666666,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "prefix_packets": 10,
+          "system": "Claude Sonnet 5",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.48333333333333334,
+          "specificity": 0.9666666666666667,
+          "policy_positive_recall": 0.0,
+          "f1_positive": 0.0,
+          "predicted_positive_rate": 0.016666666666666666,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "prefix_packets": 20,
+          "system": "Claude Sonnet 5",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.46833333333333327,
+          "specificity": 0.9366666666666665,
+          "policy_positive_recall": 0.0,
+          "f1_positive": 0.0,
+          "predicted_positive_rate": 0.03166666666666667,
+          "invalid_rate": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "prefix_packets": 50,
+          "system": "Claude Sonnet 5",
+          "system_family": "Hosted LLM",
+          "balanced_accuracy": 0.505,
+          "specificity": 0.9366666666666665,
+          "policy_positive_recall": 0.07333333333333335,
+          "f1_positive": 0.12903000254258837,
+          "predicted_positive_rate": 0.06833333333333334,
+          "invalid_rate": 0.0
+        }
+      ],
+      "availability": [
+        {
+          "prefix": "Up to 5",
+          "prefix_packets": 5,
+          "reaches_budget_count": 200,
+          "reaches_budget_rate": 1.0,
+          "ended_before_count": 0,
+          "reaches_negative": 100,
+          "reaches_positive": 100
+        },
+        {
+          "prefix": "Up to 10",
+          "prefix_packets": 10,
+          "reaches_budget_count": 95,
+          "reaches_budget_rate": 0.475,
+          "ended_before_count": 105,
+          "reaches_negative": 30,
+          "reaches_positive": 65
+        },
+        {
+          "prefix": "Up to 20",
+          "prefix_packets": 20,
+          "reaches_budget_count": 44,
+          "reaches_budget_rate": 0.22,
+          "ended_before_count": 156,
+          "reaches_negative": 13,
+          "reaches_positive": 31
+        },
+        {
+          "prefix": "Up to 50",
+          "prefix_packets": 50,
+          "reaches_budget_count": 9,
+          "reaches_budget_rate": 0.045,
+          "ended_before_count": 191,
+          "reaches_negative": 0,
+          "reaches_positive": 9
+        }
+      ],
+      "folds": [
+        {
+          "prefix": "Up to 5",
+          "system": "Local RF",
+          "fold": 0,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Local RF",
+          "fold": 1,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Local RF",
+          "fold": 2,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Local RF",
+          "fold": 3,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Local RF",
+          "fold": 4,
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Local RF",
+          "fold": 0,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Local RF",
+          "fold": 1,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Local RF",
+          "fold": 2,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Local RF",
+          "fold": 3,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Local RF",
+          "fold": 4,
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Local RF",
+          "fold": 0,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Local RF",
+          "fold": 1,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Local RF",
+          "fold": 2,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Local RF",
+          "fold": 3,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Local RF",
+          "fold": 4,
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Local RF",
+          "fold": 0,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Local RF",
+          "fold": 1,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Local RF",
+          "fold": 2,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Local RF",
+          "fold": 3,
+          "balanced_accuracy": 1.0,
+          "specificity": 1.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Local RF",
+          "fold": 4,
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "GPT-5.6 Sol",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.5499999999999999,
+          "specificity": 0.10000000000000002,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "GPT-5.6 Sol",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.5499999999999999,
+          "specificity": 0.13333333333333333,
+          "policy_positive_recall": 0.9666666666666667
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "GPT-5.6 Sol",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5083333333333333,
+          "specificity": 0.15,
+          "policy_positive_recall": 0.8666666666666667
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "GPT-5.6 Sol",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.6083333333333334,
+          "specificity": 0.21666666666666667,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "GPT-5.6 Sol",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "GPT-5.6 Sol",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.5083333333333333,
+          "specificity": 0.03333333333333333,
+          "policy_positive_recall": 0.9833333333333334
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "GPT-5.6 Sol",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.5416666666666666,
+          "specificity": 0.08333333333333333,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "GPT-5.6 Sol",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.47500000000000003,
+          "specificity": 0.03333333333333333,
+          "policy_positive_recall": 0.9166666666666666
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "GPT-5.6 Sol",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.5083333333333333,
+          "specificity": 0.06666666666666667,
+          "policy_positive_recall": 0.9500000000000001
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "GPT-5.6 Sol",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "GPT-5.6 Sol",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.016666666666666666,
+          "policy_positive_recall": 0.9833333333333334
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "GPT-5.6 Sol",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.5083333333333333,
+          "specificity": 0.05000000000000001,
+          "policy_positive_recall": 0.9666666666666667
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "GPT-5.6 Sol",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5083333333333333,
+          "specificity": 0.049999999999999996,
+          "policy_positive_recall": 0.9666666666666667
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "GPT-5.6 Sol",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.4833333333333334,
+          "specificity": 0.03333333333333333,
+          "policy_positive_recall": 0.9333333333333332
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "GPT-5.6 Sol",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "GPT-5.6 Sol",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.48333333333333334,
+          "specificity": 0.0,
+          "policy_positive_recall": 0.9666666666666667
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "GPT-5.6 Sol",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.4916666666666667,
+          "specificity": 0.016666666666666666,
+          "policy_positive_recall": 0.9666666666666667
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "GPT-5.6 Sol",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.03333333333333333,
+          "policy_positive_recall": 0.9666666666666667
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "GPT-5.6 Sol",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.46666666666666673,
+          "specificity": 0.05000000000000001,
+          "policy_positive_recall": 0.8833333333333333
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "GPT-5.6 Sol",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "specificity": 0.0,
+          "policy_positive_recall": 1.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Claude Sonnet 5",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.45,
+          "specificity": 0.9,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Claude Sonnet 5",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.4916666666666667,
+          "specificity": 0.9833333333333334,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Claude Sonnet 5",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Claude Sonnet 5",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.4749999999999999,
+          "specificity": 0.9499999999999998,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 5",
+          "system": "Claude Sonnet 5",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Claude Sonnet 5",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.4749999999999999,
+          "specificity": 0.9499999999999998,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Claude Sonnet 5",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.4666666666666666,
+          "specificity": 0.9333333333333332,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Claude Sonnet 5",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Claude Sonnet 5",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.48333333333333334,
+          "specificity": 0.9666666666666667,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 10",
+          "system": "Claude Sonnet 5",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.4916666666666667,
+          "specificity": 0.9833333333333334,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Claude Sonnet 5",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.4666666666666666,
+          "specificity": 0.9333333333333332,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Claude Sonnet 5",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.44166666666666665,
+          "specificity": 0.8833333333333333,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Claude Sonnet 5",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Claude Sonnet 5",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.43333333333333335,
+          "specificity": 0.8666666666666667,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 20",
+          "system": "Claude Sonnet 5",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Claude Sonnet 5",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.4749999999999999,
+          "specificity": 0.9499999999999998,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Claude Sonnet 5",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.6,
+          "specificity": 0.8333333333333334,
+          "policy_positive_recall": 0.3666666666666667
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Claude Sonnet 5",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.5,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Claude Sonnet 5",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.4583333333333333,
+          "specificity": 0.9166666666666666,
+          "policy_positive_recall": 0.0
+        },
+        {
+          "prefix": "Up to 50",
+          "system": "Claude Sonnet 5",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.4916666666666667,
+          "specificity": 0.9833333333333334,
+          "policy_positive_recall": 0.0
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "corrected_comparisons_sql",
+      "path": "results/report_sources/corrected_research_comparisons_20260825.sql",
+      "query": {
+        "engine": "sqlite3-json1",
+        "language": "sql",
+        "sql": "WITH doc(value) AS (SELECT CAST(readfile('results/research_comparisons_20260825/comparison_metrics.json') AS TEXT)), datasets AS (SELECT j.key AS dataset_id, j.value AS dataset_value FROM doc CROSS JOIN json_each(doc.value, '$.datasets') AS j) SELECT dataset_id, json_array_length(dataset_value) AS row_count FROM datasets ORDER BY dataset_id;",
+        "description": "Audits the normalized datasets recomputed from the corrected final, paired, cross-feature, and sensitivity artifacts.",
+        "executed_at": "2026-08-24T22:31:02Z",
+        "tables_used": [
+          "results/corrected_4e_analysis_gpt56_sonnet5_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_openai_blind_corrected_4e_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_anthropic_blind_corrected_4e_sonnet5_v1.json",
+          "results/session_local_results_source_balanced_5fold_balanced_exclude_censored_corrected_4e_local_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_openai_both_corrected_balanced_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_anthropic_both_corrected_balanced_opus5_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_openai_both_corrected_balanced_mercury3_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_anthropic_both_corrected_balanced_mercury3_sonnet5_v1.json",
+          "results/session_cross_feature_pairing_balanced_gpt56_minimal5rep_mercury3rep_v1.json",
+          "results/session_cross_feature_pairing_balanced_sonnet5_minimal5rep_mercury3rep_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_opus5_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_mercury3_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_mercury3_sonnet5_v1.json",
+          "results/session_tuple_sensitivity_balanced_mercury3_gpt56_v1.json",
+          "results/session_tuple_sensitivity_balanced_mercury3_sonnet5_v1.json"
+        ],
+        "filters": [
+          "study = corrected_4e",
+          "feature_set = minimal",
+          "context = blind",
+          "200 exact matched sessions",
+          "three API replicates per hosted model"
+        ],
+        "metric_definitions": [
+          "Balanced accuracy = (specificity + policy-positive recall) / 2; it equals accuracy in every balanced test cell.",
+          "Positive-class F1 = 2TP / (2TP + FP + FN).",
+          "Hosted-model estimates are arithmetic means over complete same-input API replicate matrices; replicates measure technical variation, not independent sessions.",
+          "Phase 8 uses first up-to-N extracted packet rows and is a bounded record-prefix sensitivity, not online time-to-alert."
+        ]
+      }
+    }
+  ]
+}

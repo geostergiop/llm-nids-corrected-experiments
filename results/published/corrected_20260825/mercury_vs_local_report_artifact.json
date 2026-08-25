@@ -1,0 +1,942 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Mercury Balanced Evaluation: Hosted LLMs versus Local Classifiers",
+    "description": "Exact paired comparison of five local models and Mercury-input hosted LLM conditions.",
+    "generatedAt": "2026-08-24T22:31:02Z",
+    "cards": [
+      {
+        "id": "knn",
+        "description": "Strongest local Mercury model.",
+        "dataset": "headline",
+        "filter": {
+          "key": "knn"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "KNN accuracy",
+            "field": "accuracy",
+            "format": "percent"
+          },
+          {
+            "label": "Positive F1",
+            "field": "f1",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "rf",
+        "description": "Prespecified primary local reference.",
+        "dataset": "headline",
+        "filter": {
+          "key": "rf"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "RF accuracy",
+            "field": "accuracy",
+            "format": "percent"
+          },
+          {
+            "label": "Positive F1",
+            "field": "f1",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "gpt",
+        "description": "Strongest Mercury LLM condition.",
+        "dataset": "headline",
+        "filter": {
+          "key": "gpt"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "GPT blind accuracy",
+            "field": "accuracy",
+            "format": "percent"
+          },
+          {
+            "label": "Positive F1",
+            "field": "f1",
+            "format": "percent"
+          }
+        ]
+      },
+      {
+        "id": "sonnet",
+        "description": "Best Sonnet Mercury condition.",
+        "dataset": "headline",
+        "filter": {
+          "key": "sonnet"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "Sonnet memory accuracy",
+            "field": "accuracy",
+            "format": "percent"
+          },
+          {
+            "label": "Positive F1",
+            "field": "f1",
+            "format": "percent"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "mercury_ranking",
+        "title": "KNN leads accuracy; blind GPT is close to RF",
+        "subtitle": "Hosted values are three-replicate means; local estimates are deterministic on the same 1,000 sessions.",
+        "type": "bar",
+        "dataset": "systems",
+        "sourceId": "corrected_comparisons_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {
+            "field": "system",
+            "type": "nominal",
+            "label": "System"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "label": "Accuracy",
+            "format": "percent"
+          },
+          "color": {
+            "field": "system_family",
+            "type": "nominal",
+            "label": "System Family"
+          },
+          "tooltip": [
+            {
+              "field": "f1_positive",
+              "type": "quantitative",
+              "label": "Positive F1",
+              "format": "percent"
+            },
+            {
+              "field": "accuracy_min",
+              "type": "quantitative",
+              "label": "Replicate minimum",
+              "format": "percent"
+            },
+            {
+              "field": "accuracy_max",
+              "type": "quantitative",
+              "label": "Replicate maximum",
+              "format": "percent"
+            }
+          ]
+        },
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "mercury_detail",
+        "title": "Mercury performance ranking",
+        "subtitle": "The exact paired cohort contains 100 policy-negative and 100 policy-positive sessions per held-out fold.",
+        "dataset": "systems",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "accuracy",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "system",
+            "label": "System",
+            "type": "text"
+          },
+          {
+            "field": "context",
+            "label": "Context",
+            "type": "text"
+          },
+          {
+            "field": "accuracy",
+            "label": "Accuracy / BA",
+            "format": "percent"
+          },
+          {
+            "field": "accuracy_min",
+            "label": "Minimum",
+            "format": "percent"
+          },
+          {
+            "field": "accuracy_max",
+            "label": "Maximum",
+            "format": "percent"
+          },
+          {
+            "field": "f1_positive",
+            "label": "Positive F1",
+            "format": "percent"
+          }
+        ],
+        "layout": "full"
+      },
+      {
+        "id": "mercury_sensitivity",
+        "title": "RF-versus-LLM cluster sensitivity",
+        "subtitle": "Balanced accuracy is averaged over five folds and three API replicates; equal-cluster schemes are post-hoc outcome weighting.",
+        "dataset": "sensitivity",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "llm_minus_rf_pp",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "condition",
+            "label": "LLM condition",
+            "type": "text"
+          },
+          {
+            "field": "weighting",
+            "label": "Weighting",
+            "type": "text"
+          },
+          {
+            "field": "local_rf_balanced_accuracy",
+            "label": "RF BA",
+            "format": "percent"
+          },
+          {
+            "field": "llm_balanced_accuracy",
+            "label": "LLM BA",
+            "format": "percent"
+          },
+          {
+            "field": "llm_minus_rf_pp",
+            "label": "LLM minus RF (pp)",
+            "format": "number"
+          }
+        ],
+        "layout": "full"
+      },
+      {
+        "id": "mercury_common_support",
+        "title": "Exact selected-field common support",
+        "subtitle": "Rows retain only the named protocol/port feature tuples observed under both proxy labels; this is a post-hoc paired subset, not an exact match over the full serialized Mercury input.",
+        "dataset": "common_support",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "llm_balanced_accuracy",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "condition",
+            "label": "LLM condition",
+            "type": "text"
+          },
+          {
+            "field": "diagnostic",
+            "label": "Shared-input diagnostic",
+            "type": "text"
+          },
+          {
+            "field": "n_rows",
+            "label": "Rows",
+            "format": "number"
+          },
+          {
+            "field": "support_negative",
+            "label": "Negative",
+            "format": "number"
+          },
+          {
+            "field": "support_positive",
+            "label": "Positive",
+            "format": "number"
+          },
+          {
+            "field": "local_rf_balanced_accuracy",
+            "label": "RF BA",
+            "format": "percent"
+          },
+          {
+            "field": "llm_balanced_accuracy",
+            "label": "LLM BA",
+            "format": "percent"
+          }
+        ],
+        "layout": "full"
+      }
+    ],
+    "sources": [
+      {
+        "id": "corrected_comparisons_sql",
+        "label": "Corrected experiment comparison extraction",
+        "path": "results/report_sources/corrected_research_comparisons_20260825.sql"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Mercury Balanced Evaluation: Hosted LLMs versus Local Classifiers"
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Technical Summary\n\nOn Mercury session summaries, **KNN is the strongest local model** at 87.8% accuracy / 86.3% F1. The primary RF reference reaches 83.5% / 80.3%. Blind GPT is close in accuracy at **82.03%** and exceeds RF in positive F1 at **83.77%**, reflecting higher recall but more false positives. Sonnet requires memory to become useful, reaching 77.3% / 71.5%; its blind condition is effectively negative-only.\n\nThis ranking differs from the minimal-feature evaluation, where RF led. The local ordering itself is representation-sensitive."
+      },
+      {
+        "id": "cards",
+        "type": "metric-strip",
+        "cardIds": [
+          "knn",
+          "rf",
+          "gpt",
+          "sonnet"
+        ]
+      },
+      {
+        "id": "design",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Paired Evaluation\n\nEvery hosted decision is joined to all five local predictions by feature set, fold, session, label, database fingerprint, and test partition. The two Mercury paired files contain 30,000 rows each because 6,000 LLM decisions are paired against five local algorithms; they do not represent 30,000 provider calls. All 12,000 hosted decisions are terminal-valid."
+      },
+      {
+        "id": "ranking_intro",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Aggregate Ranking and Complementarity\n\nBlind GPT trails KNN by 5.77 accuracy points and RF by 1.47 points, but leads RF by 3.48 F1 points and both boosted models by about four accuracy points and 11.6 F1 points. This is a useful operating-point result, not an overall GPT win. GPT memory is lower at 79.1%; with Mercury, the eight-example context reduces rather than improves GPT's aggregate accuracy."
+      },
+      {
+        "id": "chart",
+        "type": "chart",
+        "chartId": "mercury_ranking",
+        "layout": "full"
+      },
+      {
+        "id": "table1",
+        "type": "table",
+        "tableId": "mercury_detail",
+        "layout": "full"
+      },
+      {
+        "id": "sensitivity_intro",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Repeated-Structure Sensitivity\n\nThe tuple/common-support analyzer reweights outcomes by global tuple, tuple-plus-sequence, and sequence-only clusters without retraining. These estimands expose whether high-volume repeated patterns dominate row-weighted results. They also audit Mercury's protocol, directional ports, exact `min(src_port,dst_port)` service-port feature, and encryption indicator."
+      },
+      {
+        "id": "table2",
+        "type": "table",
+        "tableId": "mercury_sensitivity",
+        "layout": "full"
+      },
+      {
+        "id": "common_support_intro",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Pooled Mercury Performance Is Sensitive to Selected-Field Common Support\n\nCluster equal-weighting does not uniformly erase GPT's result: sequence-only weighting places blind GPT slightly above RF. The stricter exact selected-field common-support diagnostic is less favorable. On the 214 rows where protocol and directional source/destination ports appear under both labels, every LLM condition is approximately chance (50.0\u201351.8% BA). The 227-row protocol + Mercury-service-port + encryption subset is similarly near chance. This is consistent with pooled performance depending on label-exclusive protocol/port patterns; the post-hoc subset does not identify or quantify causality."
+      },
+      {
+        "id": "table3",
+        "type": "table",
+        "tableId": "mercury_common_support",
+        "layout": "full"
+      },
+      {
+        "id": "folds",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Capture Heterogeneity\n\nGPT blind is strong on CCleaner, Access, Cobalt, and Dridex (89.2\u201390.7% pooled accuracy) but only 51.5% on Hancitor. GPT memory becomes exceptional on Dridex (99.2%) and CCleaner (95.0%) while remaining at chance on Hancitor. Sonnet memory reaches 93.7% on Access and 97.3% on Cobalt, but also fails Hancitor. The shared failure is more informative than the pooled ranking: no evaluated pipeline resolves the held-out Hancitor capture."
+      },
+      {
+        "id": "finding",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Paper Finding\n\nMercury makes blind GPT competitive with the primary RF and clearly stronger than the boosted baselines under ordinary row weighting, while KNN remains the best aggregate classifier. The representation changes both the winner and the operating point, and the capture-level results show complementary\u2014not universally superior\u2014LLM behavior."
+      },
+      {
+        "id": "definitions_scope",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Definitions, Robustness, and Scope\n\nBalanced accuracy is the mean of specificity and policy-positive recall; positive-class F1 treats the audited policy-positive label as the positive class. Labels implement the infected-host/time policy proxy rather than forensic connection-level attribution. API replicates are repeated calls on the same held-out sessions, not independent samples, so comparisons are descriptive and paired rather than iid significance tests. Equal-cluster weighting and common-support subsets are post-hoc outcome sensitivities and do not retrain the models. Wherever Phase 8 appears, its conditions are up-to-N extracted-record-prefix sensitivities, not exact-N online stopping or time-to-alert measurements."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-24T22:31:02Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "key": "knn",
+          "accuracy": 0.878,
+          "f1": 0.8626126126126126
+        },
+        {
+          "key": "rf",
+          "accuracy": 0.835,
+          "f1": 0.8028673835125448
+        },
+        {
+          "key": "gpt",
+          "accuracy": 0.8203333333333332,
+          "f1": 0.8377071600287641
+        },
+        {
+          "key": "sonnet",
+          "accuracy": 0.773,
+          "f1": 0.7146802449359009
+        }
+      ],
+      "systems": [
+        {
+          "system": "CART",
+          "system_family": "Local ML",
+          "provider": "Local",
+          "context": "Supervised",
+          "accuracy": 0.836,
+          "f1_positive": 0.8042959427207638,
+          "accuracy_min": 0.836,
+          "accuracy_max": 0.836
+        },
+        {
+          "system": "KNN",
+          "system_family": "Local ML",
+          "provider": "Local",
+          "context": "Supervised",
+          "accuracy": 0.878,
+          "f1_positive": 0.8626126126126126,
+          "accuracy_min": 0.878,
+          "accuracy_max": 0.878
+        },
+        {
+          "system": "LGBM",
+          "system_family": "Local ML",
+          "provider": "Local",
+          "context": "Supervised",
+          "accuracy": 0.781,
+          "f1_positive": 0.7217280813214739,
+          "accuracy_min": 0.781,
+          "accuracy_max": 0.781
+        },
+        {
+          "system": "RF",
+          "system_family": "Local ML",
+          "provider": "Local",
+          "context": "Supervised",
+          "accuracy": 0.835,
+          "f1_positive": 0.8028673835125448,
+          "accuracy_min": 0.835,
+          "accuracy_max": 0.835
+        },
+        {
+          "system": "XGB",
+          "system_family": "Local ML",
+          "provider": "Local",
+          "context": "Supervised",
+          "accuracy": 0.781,
+          "f1_positive": 0.7217280813214739,
+          "accuracy_min": 0.781,
+          "accuracy_max": 0.781
+        },
+        {
+          "system": "GPT-5.6 Sol / Blind",
+          "system_family": "Hosted LLM",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "accuracy": 0.8203333333333332,
+          "f1_positive": 0.8377071600287641,
+          "accuracy_min": 0.813,
+          "accuracy_max": 0.827
+        },
+        {
+          "system": "GPT-5.6 Sol / Memory",
+          "system_family": "Hosted LLM",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "accuracy": 0.791,
+          "f1_positive": 0.7893839550927897,
+          "accuracy_min": 0.791,
+          "accuracy_max": 0.791
+        },
+        {
+          "system": "Claude Sonnet 5 / Blind",
+          "system_family": "Hosted LLM",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "accuracy": 0.5013333333333333,
+          "f1_positive": 0.010571533343810571,
+          "accuracy_min": 0.497,
+          "accuracy_max": 0.504
+        },
+        {
+          "system": "Claude Sonnet 5 / Memory",
+          "system_family": "Hosted LLM",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "accuracy": 0.773,
+          "f1_positive": 0.7146802449359009,
+          "accuracy_min": 0.771,
+          "accuracy_max": 0.777
+        }
+      ],
+      "sensitivity": [
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "weighting": "Row weighted",
+          "local_rf_balanced_accuracy": 0.8349999999999999,
+          "llm_balanced_accuracy": 0.8203333333333334,
+          "llm_minus_rf_pp": -1.4666666666666641
+        },
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "weighting": "Tuple cluster equal",
+          "local_rf_balanced_accuracy": 0.8460551539127479,
+          "llm_balanced_accuracy": 0.708035748695407,
+          "llm_minus_rf_pp": -13.801940521734116
+        },
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "weighting": "Tuple+sequence equal",
+          "local_rf_balanced_accuracy": 0.8438385295559879,
+          "llm_balanced_accuracy": 0.807246709977599,
+          "llm_minus_rf_pp": -3.6591819578389013
+        },
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "weighting": "Sequence-only equal",
+          "local_rf_balanced_accuracy": 0.8165309435235473,
+          "llm_balanced_accuracy": 0.8404281754307178,
+          "llm_minus_rf_pp": 2.3897231907170533
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "weighting": "Row weighted",
+          "local_rf_balanced_accuracy": 0.8349999999999999,
+          "llm_balanced_accuracy": 0.791,
+          "llm_minus_rf_pp": -4.399999999999998
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "weighting": "Tuple cluster equal",
+          "local_rf_balanced_accuracy": 0.8460551539127479,
+          "llm_balanced_accuracy": 0.7764469802518581,
+          "llm_minus_rf_pp": -6.960817366088991
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "weighting": "Tuple+sequence equal",
+          "local_rf_balanced_accuracy": 0.8438385295559879,
+          "llm_balanced_accuracy": 0.7623433772820973,
+          "llm_minus_rf_pp": -8.149515227389061
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "weighting": "Sequence-only equal",
+          "local_rf_balanced_accuracy": 0.8165309435235473,
+          "llm_balanced_accuracy": 0.7370191941105411,
+          "llm_minus_rf_pp": -7.9511749413006125
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "weighting": "Row weighted",
+          "local_rf_balanced_accuracy": 0.8349999999999999,
+          "llm_balanced_accuracy": 0.5013333333333334,
+          "llm_minus_rf_pp": -33.36666666666667
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "weighting": "Tuple cluster equal",
+          "local_rf_balanced_accuracy": 0.8460551539127479,
+          "llm_balanced_accuracy": 0.4982166979855521,
+          "llm_minus_rf_pp": -34.783845592719594
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "weighting": "Tuple+sequence equal",
+          "local_rf_balanced_accuracy": 0.8438385295559879,
+          "llm_balanced_accuracy": 0.5008833645473404,
+          "llm_minus_rf_pp": -34.29551650086475
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "weighting": "Sequence-only equal",
+          "local_rf_balanced_accuracy": 0.8165309435235473,
+          "llm_balanced_accuracy": 0.5012290360954563,
+          "llm_minus_rf_pp": -31.530190742809083
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "weighting": "Row weighted",
+          "local_rf_balanced_accuracy": 0.8349999999999999,
+          "llm_balanced_accuracy": 0.7729999999999998,
+          "llm_minus_rf_pp": -6.199999999999999
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "weighting": "Tuple cluster equal",
+          "local_rf_balanced_accuracy": 0.8460551539127479,
+          "llm_balanced_accuracy": 0.7547645984192304,
+          "llm_minus_rf_pp": -9.129055549351767
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "weighting": "Tuple+sequence equal",
+          "local_rf_balanced_accuracy": 0.8438385295559879,
+          "llm_balanced_accuracy": 0.7687962855502397,
+          "llm_minus_rf_pp": -7.5042244005748255
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "weighting": "Sequence-only equal",
+          "local_rf_balanced_accuracy": 0.8165309435235473,
+          "llm_balanced_accuracy": 0.7628756231767192,
+          "llm_minus_rf_pp": -5.365532034682789
+        }
+      ],
+      "common_support": [
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "diagnostic": "Protocol + directional src/dst ports",
+          "n_rows": 214,
+          "support_negative": 105,
+          "support_positive": 109,
+          "local_rf_balanced_accuracy": 0.49523809523809526,
+          "llm_balanced_accuracy": 0.5180136886558905
+        },
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "diagnostic": "Protocol + Mercury service port + encryption",
+          "n_rows": 227,
+          "support_negative": 111,
+          "support_positive": 116,
+          "local_rf_balanced_accuracy": 0.4954954954954955,
+          "llm_balanced_accuracy": 0.5168012840426633
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "diagnostic": "Protocol + directional src/dst ports",
+          "n_rows": 214,
+          "support_negative": 105,
+          "support_positive": 109,
+          "local_rf_balanced_accuracy": 0.49523809523809526,
+          "llm_balanced_accuracy": 0.5054172127566623
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "diagnostic": "Protocol + Mercury service port + encryption",
+          "n_rows": 227,
+          "support_negative": 111,
+          "support_positive": 116,
+          "local_rf_balanced_accuracy": 0.4954954954954955,
+          "llm_balanced_accuracy": 0.5145101998550273
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "diagnostic": "Protocol + directional src/dst ports",
+          "n_rows": 214,
+          "support_negative": 105,
+          "support_positive": 109,
+          "local_rf_balanced_accuracy": 0.49523809523809526,
+          "llm_balanced_accuracy": 0.5
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "diagnostic": "Protocol + Mercury service port + encryption",
+          "n_rows": 227,
+          "support_negative": 111,
+          "support_positive": 116,
+          "local_rf_balanced_accuracy": 0.4954954954954955,
+          "llm_balanced_accuracy": 0.5
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "diagnostic": "Protocol + directional src/dst ports",
+          "n_rows": 214,
+          "support_negative": 105,
+          "support_positive": 109,
+          "local_rf_balanced_accuracy": 0.49523809523809526,
+          "llm_balanced_accuracy": 0.5072957623416339
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "diagnostic": "Protocol + Mercury service port + encryption",
+          "n_rows": 227,
+          "support_negative": 111,
+          "support_positive": 116,
+          "local_rf_balanced_accuracy": 0.4954954954954955,
+          "llm_balanced_accuracy": 0.5067955886921404
+        }
+      ],
+      "folds": [
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.9066666666666667,
+          "f1_positive": 0.9069178850533314
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.895,
+          "f1_positive": 0.9049897285191403
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.8933333333333332,
+          "f1_positive": 0.899419698075049
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.8916666666666666,
+          "f1_positive": 0.9002771054754639
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.515,
+          "f1_positive": 0.6223829221193881
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.9500000000000001,
+          "f1_positive": 0.9488226059654631
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.7399999999999999,
+          "f1_positive": 0.7919933170543633
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.7733333333333333,
+          "f1_positive": 0.8152384203166898
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.9916666666666666,
+          "f1_positive": 0.9917409651412902
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "f1_positive": 0.0
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.5,
+          "f1_positive": 0.0
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.51,
+          "f1_positive": 0.05128205128205129
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.49833333333333335,
+          "f1_positive": 0.0
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.49833333333333335,
+          "f1_positive": 0.0
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "f1_positive": 0.0
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "fold": 0,
+          "scenario": "CCleanerTrojan",
+          "balanced_accuracy": 0.6333333333333334,
+          "f1_positive": 0.42023968392318695
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "fold": 1,
+          "scenario": "Access_5.8.88.175",
+          "balanced_accuracy": 0.9366666666666666,
+          "f1_positive": 0.936416925274617
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "fold": 2,
+          "scenario": "Cobalt",
+          "balanced_accuracy": 0.9733333333333333,
+          "f1_positive": 0.9740310995342963
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "fold": 3,
+          "scenario": "Dridex",
+          "balanced_accuracy": 0.8216666666666667,
+          "f1_positive": 0.782921236908967
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "fold": 4,
+          "scenario": "Hancitor",
+          "balanced_accuracy": 0.5,
+          "f1_positive": 0.0
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "corrected_comparisons_sql",
+      "path": "results/report_sources/corrected_research_comparisons_20260825.sql",
+      "query": {
+        "engine": "sqlite3-json1",
+        "language": "sql",
+        "sql": "WITH doc(value) AS (SELECT CAST(readfile('results/research_comparisons_20260825/comparison_metrics.json') AS TEXT)), datasets AS (SELECT j.key AS dataset_id, j.value AS dataset_value FROM doc CROSS JOIN json_each(doc.value, '$.datasets') AS j) SELECT dataset_id, json_array_length(dataset_value) AS row_count FROM datasets ORDER BY dataset_id;",
+        "description": "Audits the normalized datasets recomputed from the corrected final, paired, cross-feature, and sensitivity artifacts.",
+        "executed_at": "2026-08-24T22:31:02Z",
+        "tables_used": [
+          "results/corrected_4e_analysis_gpt56_sonnet5_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_openai_blind_corrected_4e_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_anthropic_blind_corrected_4e_sonnet5_v1.json",
+          "results/session_local_results_source_balanced_5fold_balanced_exclude_censored_corrected_4e_local_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_openai_both_corrected_balanced_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_anthropic_both_corrected_balanced_opus5_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_openai_both_corrected_balanced_mercury3_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_anthropic_both_corrected_balanced_mercury3_sonnet5_v1.json",
+          "results/session_cross_feature_pairing_balanced_gpt56_minimal5rep_mercury3rep_v1.json",
+          "results/session_cross_feature_pairing_balanced_sonnet5_minimal5rep_mercury3rep_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_opus5_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_mercury3_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_mercury3_sonnet5_v1.json",
+          "results/session_tuple_sensitivity_balanced_mercury3_gpt56_v1.json",
+          "results/session_tuple_sensitivity_balanced_mercury3_sonnet5_v1.json"
+        ],
+        "filters": [
+          "balanced Phase-7",
+          "feature_set = mercury",
+          "same 1,000 held-out sessions",
+          "five local algorithms",
+          "three LLM API replicates"
+        ],
+        "metric_definitions": [
+          "Balanced accuracy = (specificity + policy-positive recall) / 2; it equals accuracy in every balanced test cell.",
+          "Positive-class F1 = 2TP / (2TP + FP + FN).",
+          "Hosted-model estimates are arithmetic means over complete same-input API replicate matrices; replicates measure technical variation, not independent sessions.",
+          "Phase 8 uses first up-to-N extracted packet rows and is a bounded record-prefix sensitivity, not online time-to-alert."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,947 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-08-25T13:13:24Z",
+  "status": "ready",
+  "checks": {
+    "phase8_unique_sessions": 200,
+    "cross_feature_paired_decisions_per_provider": 6000,
+    "minimal_reference_replicates": 5,
+    "mercury_candidate_replicates": 3,
+    "phase8_replicates": 3,
+    "hosted_decision_counts": {
+      "phase8_gpt": 2400,
+      "phase8_sonnet": 2400,
+      "minimal_gpt": 10000,
+      "minimal_sonnet": 10000,
+      "mercury_gpt": 6000,
+      "mercury_sonnet": 6000
+    },
+    "hosted_terminal_invalid_counts": {
+      "phase8_gpt": 0,
+      "phase8_sonnet": 0,
+      "minimal_gpt": 0,
+      "minimal_sonnet": 0,
+      "mercury_gpt": 0,
+      "mercury_sonnet": 0
+    },
+    "all_terminal_invalid_rates_zero": true,
+    "matched_phase7_identity_fields": [
+      "fold_index",
+      "dataset_id",
+      "session_id",
+      "ground_truth",
+      "database_extraction_fingerprint",
+      "cohort_content_hash",
+      "partition_identity_hash"
+    ]
+  },
+  "latex_checks": {
+    "mercury_unique_sessions": 1000,
+    "mercury_label_support": {
+      "negative": 500,
+      "positive": 500
+    },
+    "minimal_replicates": 5,
+    "mercury_replicates": 3,
+    "phase8_replicates": 3
+  },
+  "source_metrics": {
+    "path": "results/research_comparisons_20260825/comparison_metrics.json",
+    "sha256": "e891fbf3daf642d21dd2937d300584b44460480e5a4950945c83a03dfec88d4c"
+  },
+  "source_artifacts": [
+    {
+      "path": "results/corrected_4e_analysis_gpt56_sonnet5_v1.json",
+      "sha256": "a051c65b214d75370f05801771ba8e7f2ba46c8ad2fc55834f36302d9da39f00"
+    },
+    {
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_openai_blind_corrected_4e_gpt56_v1.json",
+      "sha256": "a446bd2ab02e06924decbef6ae21a1c1a2ac84896cf99ef5d25f0f34359d521d"
+    },
+    {
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_anthropic_blind_corrected_4e_sonnet5_v1.json",
+      "sha256": "a69466d5c44c236961f45a3a4cbbd37f4128869973a27f18b54a9ec6990cc73a"
+    },
+    {
+      "path": "results/session_local_results_source_balanced_5fold_balanced_exclude_censored_corrected_4e_local_v1.json",
+      "sha256": "70ef23e7af0890da5629eeb71ca98cc0a770a62d9ec5555ca0fac4df6c28d726"
+    },
+    {
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_openai_both_corrected_balanced_gpt56_v1.json",
+      "sha256": "d060b34057b4d54527872c5023860db65e3815d636bbf2f4a909d320bbcf4ade"
+    },
+    {
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_anthropic_both_corrected_balanced_opus5_v1.json",
+      "sha256": "7d8e18e1d309267af99ad484c400fe01f7ad38e7924477509fdccfab018c1925"
+    },
+    {
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_openai_both_corrected_balanced_mercury3_gpt56_v1.json",
+      "sha256": "2e2e58b0a48ec6d8e23c5539ee294637e1bfea8fa7b1920901db803043cf85b0"
+    },
+    {
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_anthropic_both_corrected_balanced_mercury3_sonnet5_v1.json",
+      "sha256": "ba7fe8ffc601d8a1bd464d170c1cfc7fce4802ff573d4d970dd86d3c848999d0"
+    },
+    {
+      "path": "results/session_cross_feature_pairing_balanced_gpt56_minimal5rep_mercury3rep_v1.json",
+      "sha256": "cc11e3855765b5595ec0a0479538217f16a38c77795db9e100731a387c890509"
+    },
+    {
+      "path": "results/session_cross_feature_pairing_balanced_sonnet5_minimal5rep_mercury3rep_v1.json",
+      "sha256": "727cef45f17fafae0d46ae731bba9fc274aa9db2b509be926b9088088f6ace8d"
+    },
+    {
+      "path": "results/session_paired_local_llm_corrected_balanced_gpt56_v1.json",
+      "sha256": "31ac7a011a6905cbc9abd81c27d9b85656a7ea5dd023a8ae6c735fac743910bf"
+    },
+    {
+      "path": "results/session_paired_local_llm_corrected_balanced_opus5_v1.json",
+      "sha256": "80bdb7aaddc65a87d604359f129ccebc586ec55473c6481105943f13214c0fb5"
+    },
+    {
+      "path": "results/session_paired_local_llm_corrected_balanced_mercury3_gpt56_v1.json",
+      "sha256": "c28a7f185fd7a5ae66f943279f0f52051ae32efba6133d240f770d7d8355a8b6"
+    },
+    {
+      "path": "results/session_paired_local_llm_corrected_balanced_mercury3_sonnet5_v1.json",
+      "sha256": "c2a185c96f5a5b3ee7552d1c0168999566058597b0072c377b506606bbc8ae8e"
+    },
+    {
+      "path": "results/session_tuple_sensitivity_balanced_mercury3_gpt56_v1.json",
+      "sha256": "244cd90b6862568dbbea1a62bce9945a3a3c1b153e4bec0dfded190898c44b60"
+    },
+    {
+      "path": "results/session_tuple_sensitivity_balanced_mercury3_sonnet5_v1.json",
+      "sha256": "3ddd5c89d21bec08cecb06ef0f2994ca2797af35fb527f598aa1cec058e35fb0"
+    },
+    {
+      "path": "results/experimental_results_balanced_report_artifact.json",
+      "sha256": "448ec43a730afa38269f160e657589971f736d031b2ebe17787428d0b7f42237"
+    }
+  ],
+  "report_artifacts": [
+    {
+      "path": "results/research_comparisons_20260825/phase8_vs_local_report_artifact.json",
+      "sha256": "e4ba4af8b37ecf3af38c93ea64bec231a1c9c6ae31e398d6ed255d4ce4a3df54",
+      "title": "Corrected Phase 8: Bounded Packet Prefixes versus Local Random Forest"
+    },
+    {
+      "path": "results/research_comparisons_20260825/mercury_vs_minimal_report_artifact.json",
+      "sha256": "71e398799dab4b59cb6eceb75205b5d1c93bd371408d9bd45146bcdabf8a2956",
+      "title": "Mercury versus Minimal Features in Corrected Balanced LLM Evaluation"
+    },
+    {
+      "path": "results/research_comparisons_20260825/mercury_vs_local_report_artifact.json",
+      "sha256": "32a2af934f323cec36c6a647603234e3449f5f05b7a395e4ffd93d81d427317d",
+      "title": "Mercury Balanced Evaluation: Hosted LLMs versus Local Classifiers"
+    },
+    {
+      "path": "results/research_comparisons_20260825/phase8_vs_phase7_report_artifact.json",
+      "sha256": "5cba6a4a20701334e1db56b8a039e0312589ae387bcc1bf38d57a9b4c593e8b8",
+      "title": "Bounded Raw Prefixes versus Full-Record Minimal and Mercury Representations"
+    }
+  ],
+  "chart_map": [
+    {
+      "id": "phase8_prefix_local",
+      "comparison": "Phase 8 prefix pipelines: language models versus local random forest",
+      "dataset": "phase8_chart"
+    },
+    {
+      "id": "mercury_minimal",
+      "comparison": "Phase 7 Mercury versus minimal session summaries",
+      "dataset": "cross_feature_chart"
+    },
+    {
+      "id": "mercury_local",
+      "comparison": "Phase 7 Mercury language models versus local classifiers",
+      "dataset": "mercury_systems"
+    },
+    {
+      "id": "prefix_full_record",
+      "comparison": "Phase 8 prefixes versus Phase 7 session summaries",
+      "dataset": "matched_phase7_chart"
+    }
+  ],
+  "table_map": [
+    {
+      "id": "local_overview",
+      "comparison": "Local models across feature sets and Phase 8",
+      "dataset": "local_overview"
+    },
+    {
+      "id": "llm_overview",
+      "comparison": "Phase 7 hosted models on session summaries",
+      "dataset": "llm_overview"
+    },
+    {
+      "id": "phase8_operating_points",
+      "comparison": "Phase 8 extracted-record-prefix operating points",
+      "dataset": "phase8_chart"
+    }
+  ],
+  "datasets": {
+    "phase8_chart": [
+      {
+        "system": "Local RF",
+        "prefix_packets": 5,
+        "balanced_accuracy": 0.9,
+        "specificity": 1.0,
+        "policy_positive_recall": 0.8,
+        "f1_positive": 0.8888888888888888,
+        "predicted_positive_rate": 0.4,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Local RF",
+        "prefix_packets": 10,
+        "balanced_accuracy": 0.9,
+        "specificity": 1.0,
+        "policy_positive_recall": 0.8,
+        "f1_positive": 0.8888888888888888,
+        "predicted_positive_rate": 0.4,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Local RF",
+        "prefix_packets": 20,
+        "balanced_accuracy": 0.9,
+        "specificity": 1.0,
+        "policy_positive_recall": 0.8,
+        "f1_positive": 0.8888888888888888,
+        "predicted_positive_rate": 0.4,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Local RF",
+        "prefix_packets": 50,
+        "balanced_accuracy": 0.9,
+        "specificity": 1.0,
+        "policy_positive_recall": 0.8,
+        "f1_positive": 0.8888888888888888,
+        "predicted_positive_rate": 0.4,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 5,
+        "balanced_accuracy": 0.5433333333333333,
+        "specificity": 0.12,
+        "policy_positive_recall": 0.9666666666666667,
+        "f1_positive": 0.6791532822666996,
+        "predicted_positive_rate": 0.9233333333333335,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 10,
+        "balanced_accuracy": 0.5066666666666667,
+        "specificity": 0.043333333333333335,
+        "policy_positive_recall": 0.9700000000000001,
+        "f1_positive": 0.6628742144206061,
+        "predicted_positive_rate": 0.9633333333333334,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 20,
+        "balanced_accuracy": 0.5,
+        "specificity": 0.03,
+        "policy_positive_recall": 0.9700000000000001,
+        "f1_positive": 0.6598535567405651,
+        "predicted_positive_rate": 0.9700000000000001,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 50,
+        "balanced_accuracy": 0.4883333333333333,
+        "specificity": 0.02,
+        "policy_positive_recall": 0.9566666666666667,
+        "f1_positive": 0.6515544225584359,
+        "predicted_positive_rate": 0.9683333333333333,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 5,
+        "balanced_accuracy": 0.48333333333333334,
+        "specificity": 0.9666666666666667,
+        "policy_positive_recall": 0.0,
+        "f1_positive": 0.0,
+        "predicted_positive_rate": 0.016666666666666666,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 10,
+        "balanced_accuracy": 0.48333333333333334,
+        "specificity": 0.9666666666666667,
+        "policy_positive_recall": 0.0,
+        "f1_positive": 0.0,
+        "predicted_positive_rate": 0.016666666666666666,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 20,
+        "balanced_accuracy": 0.46833333333333327,
+        "specificity": 0.9366666666666665,
+        "policy_positive_recall": 0.0,
+        "f1_positive": 0.0,
+        "predicted_positive_rate": 0.03166666666666667,
+        "invalid_rate": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 50,
+        "balanced_accuracy": 0.505,
+        "specificity": 0.9366666666666665,
+        "policy_positive_recall": 0.07333333333333335,
+        "f1_positive": 0.12903000254258837,
+        "predicted_positive_rate": 0.06833333333333334,
+        "invalid_rate": 0.0
+      }
+    ],
+    "phase8_availability": [
+      {
+        "prefix": "Up to 5",
+        "prefix_packets": 5,
+        "reaches_budget_count": 200,
+        "reaches_budget_rate": 1.0,
+        "ended_before_count": 0,
+        "reaches_negative": 100,
+        "reaches_positive": 100
+      },
+      {
+        "prefix": "Up to 10",
+        "prefix_packets": 10,
+        "reaches_budget_count": 95,
+        "reaches_budget_rate": 0.475,
+        "ended_before_count": 105,
+        "reaches_negative": 30,
+        "reaches_positive": 65
+      },
+      {
+        "prefix": "Up to 20",
+        "prefix_packets": 20,
+        "reaches_budget_count": 44,
+        "reaches_budget_rate": 0.22,
+        "ended_before_count": 156,
+        "reaches_negative": 13,
+        "reaches_positive": 31
+      },
+      {
+        "prefix": "Up to 50",
+        "prefix_packets": 50,
+        "reaches_budget_count": 9,
+        "reaches_budget_rate": 0.045,
+        "ended_before_count": 191,
+        "reaches_negative": 0,
+        "reaches_positive": 9
+      }
+    ],
+    "phase8_repeat_consistency": [
+      {
+        "provider": "GPT-5.6 Sol",
+        "prefix_packets": 5,
+        "unanimous_prediction_rate": 0.815,
+        "mean_pairwise_prediction_disagreement_rate": 0.12333333333333334
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "prefix_packets": 10,
+        "unanimous_prediction_rate": 0.9,
+        "mean_pairwise_prediction_disagreement_rate": 0.06666666666666667
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "prefix_packets": 20,
+        "unanimous_prediction_rate": 0.92,
+        "mean_pairwise_prediction_disagreement_rate": 0.05333333333333334
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "prefix_packets": 50,
+        "unanimous_prediction_rate": 0.91,
+        "mean_pairwise_prediction_disagreement_rate": 0.06
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "prefix_packets": 5,
+        "unanimous_prediction_rate": 0.995,
+        "mean_pairwise_prediction_disagreement_rate": 0.0033333333333333335
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "prefix_packets": 10,
+        "unanimous_prediction_rate": 0.985,
+        "mean_pairwise_prediction_disagreement_rate": 0.01
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "prefix_packets": 20,
+        "unanimous_prediction_rate": 0.985,
+        "mean_pairwise_prediction_disagreement_rate": 0.01
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "prefix_packets": 50,
+        "unanimous_prediction_rate": 0.955,
+        "mean_pairwise_prediction_disagreement_rate": 0.03
+      }
+    ],
+    "phase8_transitions": [
+      {
+        "provider": "GPT-5.6 Sol",
+        "from_prefix_packets": 5,
+        "to_prefix_packets": 10,
+        "evidence_changed_unique_session_count": 200,
+        "evidence_changed_unique_negative_count": 100,
+        "evidence_changed_unique_positive_count": 100,
+        "changed_evidence_balanced_accuracy_delta": -0.036666666666666736,
+        "unchanged_evidence_balanced_accuracy_delta": null
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "from_prefix_packets": 10,
+        "to_prefix_packets": 20,
+        "evidence_changed_unique_session_count": 91,
+        "evidence_changed_unique_negative_count": 28,
+        "evidence_changed_unique_positive_count": 63,
+        "changed_evidence_balanced_accuracy_delta": -0.014550264550264591,
+        "unchanged_evidence_balanced_accuracy_delta": -0.00012512512512508067
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "from_prefix_packets": 20,
+        "to_prefix_packets": 50,
+        "evidence_changed_unique_session_count": 36,
+        "evidence_changed_unique_negative_count": 13,
+        "evidence_changed_unique_positive_count": 23,
+        "changed_evidence_balanced_accuracy_delta": -0.0016722408026755842,
+        "unchanged_evidence_balanced_accuracy_delta": -0.011991839578046504
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "from_prefix_packets": 5,
+        "to_prefix_packets": 10,
+        "evidence_changed_unique_session_count": 200,
+        "evidence_changed_unique_negative_count": 100,
+        "evidence_changed_unique_positive_count": 100,
+        "changed_evidence_balanced_accuracy_delta": 0.0,
+        "unchanged_evidence_balanced_accuracy_delta": null
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "from_prefix_packets": 10,
+        "to_prefix_packets": 20,
+        "evidence_changed_unique_session_count": 91,
+        "evidence_changed_unique_negative_count": 28,
+        "evidence_changed_unique_positive_count": 63,
+        "changed_evidence_balanced_accuracy_delta": -0.05357142857142855,
+        "unchanged_evidence_balanced_accuracy_delta": 0.0
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "from_prefix_packets": 20,
+        "to_prefix_packets": 50,
+        "evidence_changed_unique_session_count": 36,
+        "evidence_changed_unique_negative_count": 13,
+        "evidence_changed_unique_positive_count": 23,
+        "changed_evidence_balanced_accuracy_delta": 0.17224080267558528,
+        "unchanged_evidence_balanced_accuracy_delta": -0.0019157088122605526
+      }
+    ],
+    "phase8_fold_ranges": [
+      {
+        "system": "Local RF",
+        "prefix_packets": 5,
+        "balanced_accuracy_min": 0.5,
+        "balanced_accuracy_max": 1.0,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 1.0,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "Local RF",
+        "prefix_packets": 10,
+        "balanced_accuracy_min": 0.5,
+        "balanced_accuracy_max": 1.0,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 1.0,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "Local RF",
+        "prefix_packets": 20,
+        "balanced_accuracy_min": 0.5,
+        "balanced_accuracy_max": 1.0,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 1.0,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "Local RF",
+        "prefix_packets": 50,
+        "balanced_accuracy_min": 0.5,
+        "balanced_accuracy_max": 1.0,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 1.0,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 5,
+        "balanced_accuracy_min": 0.5,
+        "balanced_accuracy_max": 0.6083333333333334,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 0.0,
+        "hancitor_policy_positive_recall": 1.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 10,
+        "balanced_accuracy_min": 0.47500000000000003,
+        "balanced_accuracy_max": 0.5416666666666666,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 0.0,
+        "hancitor_policy_positive_recall": 1.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 20,
+        "balanced_accuracy_min": 0.4833333333333334,
+        "balanced_accuracy_max": 0.5083333333333333,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 0.0,
+        "hancitor_policy_positive_recall": 1.0
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "prefix_packets": 50,
+        "balanced_accuracy_min": 0.46666666666666673,
+        "balanced_accuracy_max": 0.5,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 0.0,
+        "hancitor_policy_positive_recall": 1.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 5,
+        "balanced_accuracy_min": 0.45,
+        "balanced_accuracy_max": 0.5,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 1.0,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 10,
+        "balanced_accuracy_min": 0.4666666666666666,
+        "balanced_accuracy_max": 0.5,
+        "hancitor_balanced_accuracy": 0.4916666666666667,
+        "hancitor_specificity": 0.9833333333333334,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 20,
+        "balanced_accuracy_min": 0.43333333333333335,
+        "balanced_accuracy_max": 0.5,
+        "hancitor_balanced_accuracy": 0.5,
+        "hancitor_specificity": 1.0,
+        "hancitor_policy_positive_recall": 0.0
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "prefix_packets": 50,
+        "balanced_accuracy_min": 0.4583333333333333,
+        "balanced_accuracy_max": 0.6,
+        "hancitor_balanced_accuracy": 0.4916666666666667,
+        "hancitor_specificity": 0.9833333333333334,
+        "hancitor_policy_positive_recall": 0.0
+      }
+    ],
+    "local_overview": [
+      {
+        "algorithm": "RF",
+        "label": "Random forest",
+        "minimal_balanced_accuracy": 0.884,
+        "minimal_f1_positive": 0.8687782805,
+        "mercury_balanced_accuracy": 0.835,
+        "mercury_f1_positive": 0.8028673835125448,
+        "phase8_balanced_accuracy": 0.9,
+        "phase8_f1_positive": 0.8888888888888888
+      },
+      {
+        "algorithm": "KNN",
+        "label": "Nearest neighbors",
+        "minimal_balanced_accuracy": 0.875,
+        "minimal_f1_positive": 0.8587570621,
+        "mercury_balanced_accuracy": 0.878,
+        "mercury_f1_positive": 0.8626126126126126,
+        "phase8_balanced_accuracy": null,
+        "phase8_f1_positive": null
+      },
+      {
+        "algorithm": "CART",
+        "label": "Decision tree",
+        "minimal_balanced_accuracy": 0.856,
+        "minimal_f1_positive": 0.8341013825,
+        "mercury_balanced_accuracy": 0.836,
+        "mercury_f1_positive": 0.8042959427207638,
+        "phase8_balanced_accuracy": null,
+        "phase8_f1_positive": null
+      },
+      {
+        "algorithm": "LGBM",
+        "label": "LightGBM",
+        "minimal_balanced_accuracy": 0.784,
+        "minimal_f1_positive": 0.7244897959,
+        "mercury_balanced_accuracy": 0.781,
+        "mercury_f1_positive": 0.7217280813214739,
+        "phase8_balanced_accuracy": null,
+        "phase8_f1_positive": null
+      },
+      {
+        "algorithm": "XGB",
+        "label": "XGBoost",
+        "minimal_balanced_accuracy": 0.783,
+        "minimal_f1_positive": 0.723566879,
+        "mercury_balanced_accuracy": 0.781,
+        "mercury_f1_positive": 0.7217280813214739,
+        "phase8_balanced_accuracy": null,
+        "phase8_f1_positive": null
+      }
+    ],
+    "llm_overview": [
+      {
+        "provider": "GPT-5.6 Sol",
+        "context": "Blind",
+        "minimal_balanced_accuracy": 0.683,
+        "minimal_f1_positive": 0.7061512672,
+        "minimal_api_replicates": 5,
+        "mercury_balanced_accuracy": 0.8203333333333332,
+        "mercury_f1_positive": 0.8377071600287641,
+        "mercury_api_replicates": 3,
+        "best_phase8_prefix_packets": 5,
+        "best_phase8_balanced_accuracy": 0.5433333333333333,
+        "best_phase8_f1_positive": 0.6791532822666996
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "context": "Memory",
+        "minimal_balanced_accuracy": 0.8024,
+        "minimal_f1_positive": 0.7915555319,
+        "minimal_api_replicates": 5,
+        "mercury_balanced_accuracy": 0.791,
+        "mercury_f1_positive": 0.7893839550927897,
+        "mercury_api_replicates": 3,
+        "best_phase8_prefix_packets": null,
+        "best_phase8_balanced_accuracy": null,
+        "best_phase8_f1_positive": null
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "context": "Blind",
+        "minimal_balanced_accuracy": 0.598,
+        "minimal_f1_positive": 0.3396162348,
+        "minimal_api_replicates": 5,
+        "mercury_balanced_accuracy": 0.5013333333333333,
+        "mercury_f1_positive": 0.010571533343810571,
+        "mercury_api_replicates": 3,
+        "best_phase8_prefix_packets": 50,
+        "best_phase8_balanced_accuracy": 0.505,
+        "best_phase8_f1_positive": 0.12903000254258837
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "context": "Memory",
+        "minimal_balanced_accuracy": 0.7622,
+        "minimal_f1_positive": 0.7089332317,
+        "minimal_api_replicates": 5,
+        "mercury_balanced_accuracy": 0.773,
+        "mercury_f1_positive": 0.7146802449359009,
+        "mercury_api_replicates": 3,
+        "best_phase8_prefix_packets": null,
+        "best_phase8_balanced_accuracy": null,
+        "best_phase8_f1_positive": null
+      }
+    ],
+    "cross_feature_chart": [
+      {
+        "provider": "GPT-5.6 Sol",
+        "context": "Blind",
+        "feature_set": "Minimal",
+        "balanced_accuracy": 0.6853333333333333,
+        "specificity": 0.606,
+        "policy_positive_recall": 0.7646666666666667,
+        "f1_positive": 0.708405880578172
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "context": "Blind",
+        "feature_set": "Mercury",
+        "balanced_accuracy": 0.8203333333333332,
+        "specificity": 0.7133333333333333,
+        "policy_positive_recall": 0.9273333333333333,
+        "f1_positive": 0.8377071600287641
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "context": "Memory",
+        "feature_set": "Minimal",
+        "balanced_accuracy": 0.8023333333333333,
+        "specificity": 0.852,
+        "policy_positive_recall": 0.7526666666666667,
+        "f1_positive": 0.7919959087282237
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "context": "Memory",
+        "feature_set": "Mercury",
+        "balanced_accuracy": 0.791,
+        "specificity": 0.7986666666666666,
+        "policy_positive_recall": 0.7833333333333333,
+        "f1_positive": 0.7893839550927897
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "context": "Blind",
+        "feature_set": "Minimal",
+        "balanced_accuracy": 0.6,
+        "specificity": 0.9906666666666667,
+        "policy_positive_recall": 0.20933333333333334,
+        "f1_positive": 0.3434393387769601
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "context": "Blind",
+        "feature_set": "Mercury",
+        "balanced_accuracy": 0.5013333333333333,
+        "specificity": 0.9973333333333333,
+        "policy_positive_recall": 0.005333333333333333,
+        "f1_positive": 0.010571533343810571
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "context": "Memory",
+        "feature_set": "Minimal",
+        "balanced_accuracy": 0.7623333333333333,
+        "specificity": 0.9446666666666665,
+        "policy_positive_recall": 0.58,
+        "f1_positive": 0.7093344571924743
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "context": "Memory",
+        "feature_set": "Mercury",
+        "balanced_accuracy": 0.773,
+        "specificity": 0.9773333333333333,
+        "policy_positive_recall": 0.5686666666666667,
+        "f1_positive": 0.7146802449359009
+      }
+    ],
+    "mercury_systems": [
+      {
+        "system": "CART",
+        "family": "Local ML",
+        "balanced_accuracy": 0.836,
+        "f1_positive": 0.8042959427207638
+      },
+      {
+        "system": "KNN",
+        "family": "Local ML",
+        "balanced_accuracy": 0.878,
+        "f1_positive": 0.8626126126126126
+      },
+      {
+        "system": "LGBM",
+        "family": "Local ML",
+        "balanced_accuracy": 0.781,
+        "f1_positive": 0.7217280813214739
+      },
+      {
+        "system": "RF",
+        "family": "Local ML",
+        "balanced_accuracy": 0.835,
+        "f1_positive": 0.8028673835125448
+      },
+      {
+        "system": "XGB",
+        "family": "Local ML",
+        "balanced_accuracy": 0.781,
+        "f1_positive": 0.7217280813214739
+      },
+      {
+        "system": "GPT-5.6 Sol / Blind",
+        "family": "Hosted LLM",
+        "balanced_accuracy": 0.8203333333333332,
+        "f1_positive": 0.8377071600287641
+      },
+      {
+        "system": "GPT-5.6 Sol / Memory",
+        "family": "Hosted LLM",
+        "balanced_accuracy": 0.791,
+        "f1_positive": 0.7893839550927897
+      },
+      {
+        "system": "Claude Sonnet 5 / Blind",
+        "family": "Hosted LLM",
+        "balanced_accuracy": 0.5013333333333333,
+        "f1_positive": 0.010571533343810571
+      },
+      {
+        "system": "Claude Sonnet 5 / Memory",
+        "family": "Hosted LLM",
+        "balanced_accuracy": 0.773,
+        "f1_positive": 0.7146802449359009
+      }
+    ],
+    "mercury_common_support": [
+      {
+        "condition": "GPT-5.6 Sol / Blind",
+        "provider": "GPT-5.6 Sol",
+        "context": "Blind",
+        "diagnostic": "Protocol + directional src/dst ports",
+        "n_rows": 214,
+        "support_negative": 105,
+        "support_positive": 109,
+        "local_rf_balanced_accuracy": 0.49523809523809526,
+        "llm_balanced_accuracy": 0.5180136886558905
+      },
+      {
+        "condition": "GPT-5.6 Sol / Blind",
+        "provider": "GPT-5.6 Sol",
+        "context": "Blind",
+        "diagnostic": "Protocol + Mercury service port + encryption",
+        "n_rows": 227,
+        "support_negative": 111,
+        "support_positive": 116,
+        "local_rf_balanced_accuracy": 0.4954954954954955,
+        "llm_balanced_accuracy": 0.5168012840426633
+      },
+      {
+        "condition": "GPT-5.6 Sol / Memory",
+        "provider": "GPT-5.6 Sol",
+        "context": "Memory",
+        "diagnostic": "Protocol + directional src/dst ports",
+        "n_rows": 214,
+        "support_negative": 105,
+        "support_positive": 109,
+        "local_rf_balanced_accuracy": 0.49523809523809526,
+        "llm_balanced_accuracy": 0.5054172127566623
+      },
+      {
+        "condition": "GPT-5.6 Sol / Memory",
+        "provider": "GPT-5.6 Sol",
+        "context": "Memory",
+        "diagnostic": "Protocol + Mercury service port + encryption",
+        "n_rows": 227,
+        "support_negative": 111,
+        "support_positive": 116,
+        "local_rf_balanced_accuracy": 0.4954954954954955,
+        "llm_balanced_accuracy": 0.5145101998550273
+      },
+      {
+        "condition": "Claude Sonnet 5 / Blind",
+        "provider": "Claude Sonnet 5",
+        "context": "Blind",
+        "diagnostic": "Protocol + directional src/dst ports",
+        "n_rows": 214,
+        "support_negative": 105,
+        "support_positive": 109,
+        "local_rf_balanced_accuracy": 0.49523809523809526,
+        "llm_balanced_accuracy": 0.5
+      },
+      {
+        "condition": "Claude Sonnet 5 / Blind",
+        "provider": "Claude Sonnet 5",
+        "context": "Blind",
+        "diagnostic": "Protocol + Mercury service port + encryption",
+        "n_rows": 227,
+        "support_negative": 111,
+        "support_positive": 116,
+        "local_rf_balanced_accuracy": 0.4954954954954955,
+        "llm_balanced_accuracy": 0.5
+      },
+      {
+        "condition": "Claude Sonnet 5 / Memory",
+        "provider": "Claude Sonnet 5",
+        "context": "Memory",
+        "diagnostic": "Protocol + directional src/dst ports",
+        "n_rows": 214,
+        "support_negative": 105,
+        "support_positive": 109,
+        "local_rf_balanced_accuracy": 0.49523809523809526,
+        "llm_balanced_accuracy": 0.5072957623416339
+      },
+      {
+        "condition": "Claude Sonnet 5 / Memory",
+        "provider": "Claude Sonnet 5",
+        "context": "Memory",
+        "diagnostic": "Protocol + Mercury service port + encryption",
+        "n_rows": 227,
+        "support_negative": 111,
+        "support_positive": 116,
+        "local_rf_balanced_accuracy": 0.4954954954954955,
+        "llm_balanced_accuracy": 0.5067955886921404
+      }
+    ],
+    "matched_phase7_chart": [
+      {
+        "provider": "GPT-5.6 Sol",
+        "condition": "Minimal no memory",
+        "balanced_accuracy": 0.683
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "condition": "Mercury no memory",
+        "balanced_accuracy": 0.8300000000000001
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "condition": "Minimal memory",
+        "balanced_accuracy": 0.8109999999999999
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "condition": "Mercury memory",
+        "balanced_accuracy": 0.7999999999999999
+      },
+      {
+        "provider": "GPT-5.6 Sol",
+        "condition": "Best prefix",
+        "balanced_accuracy": 0.5433333333333333,
+        "prefix_packets": 5
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "condition": "Minimal no memory",
+        "balanced_accuracy": 0.608
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "condition": "Mercury no memory",
+        "balanced_accuracy": 0.5016666666666666
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "condition": "Minimal memory",
+        "balanced_accuracy": 0.767
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "condition": "Mercury memory",
+        "balanced_accuracy": 0.765
+      },
+      {
+        "provider": "Claude Sonnet 5",
+        "condition": "Best prefix",
+        "balanced_accuracy": 0.505,
+        "prefix_packets": 50
+      }
+    ]
+  }
+}

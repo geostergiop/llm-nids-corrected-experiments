@@ -1,0 +1,444 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Balanced Experimental Results: Local Classifiers and Hosted LLMs on Held-Out MCFP Captures",
+    "description": "A shortcut-aware, capture-disjoint comparison of five local classifiers, GPT-5.6 Sol, and Claude Sonnet 5 on the balanced Phase-7 evaluation.",
+    "generatedAt": "2026-08-23T08:06:52Z",
+    "cards": [
+      {
+        "id": "rf_headline",
+        "description": "Primary supervised reference on the 1,000-session balanced cohort.",
+        "dataset": "headline",
+        "filter": {"key": "rf"},
+        "sourceId": "balanced_results_sql",
+        "metrics": [
+          {"label": "RF accuracy", "field": "accuracy", "format": "percent"},
+          {"label": "Positive-class F1", "field": "f1", "format": "percent"}
+        ]
+      },
+      {
+        "id": "gpt_memory_headline",
+        "description": "Best hosted-model condition, averaged over five same-input API replicates.",
+        "dataset": "headline",
+        "filter": {"key": "gpt_memory"},
+        "sourceId": "balanced_results_sql",
+        "metrics": [
+          {"label": "GPT memory accuracy", "field": "accuracy", "format": "percent"},
+          {"label": "Memory uplift", "field": "uplift", "format": "percent", "signed": true}
+        ]
+      },
+      {
+        "id": "sonnet_memory_headline",
+        "description": "Claude Sonnet 5 with eight neutral training-split examples.",
+        "dataset": "headline",
+        "filter": {"key": "sonnet_memory"},
+        "sourceId": "balanced_results_sql",
+        "metrics": [
+          {"label": "Sonnet memory accuracy", "field": "accuracy", "format": "percent"},
+          {"label": "Memory uplift", "field": "uplift", "format": "percent", "signed": true}
+        ]
+      },
+      {
+        "id": "valid_outputs_headline",
+        "description": "Terminal outputs retained under the prespecified count-invalid-as-wrong policy.",
+        "dataset": "headline",
+        "filter": {"key": "valid_outputs"},
+        "sourceId": "balanced_results_sql",
+        "metrics": [
+          {"label": "Valid hosted outputs", "field": "valid_rate", "format": "percent"},
+          {"label": "Scored LLM decisions", "field": "logical_decisions", "format": "number"}
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "pooled_accuracy_chart",
+        "title": "RF leads; GPT with memory is competitive with weaker local baselines",
+        "subtitle": "Balanced accuracy equals accuracy because every held-out fold contains 100 policy-negative and 100 policy-positive sessions.",
+        "headerMarkdown": "Hosted-model bars are five-replicate means on the **same 1,000 frozen sessions**.",
+        "type": "bar",
+        "dataset": "performance",
+        "sourceId": "balanced_results_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {"field": "system", "type": "nominal", "label": "Classifier or LLM condition"},
+          "y": {"field": "accuracy", "type": "quantitative", "label": "Balanced accuracy", "format": "percent"},
+          "color": {"field": "family", "type": "nominal", "label": "System family"},
+          "tooltip": [
+            {"field": "f1", "type": "quantitative", "label": "Positive-class F1", "format": "percent"},
+            {"field": "accuracy_min", "type": "quantitative", "label": "Minimum replicate", "format": "percent"},
+            {"field": "accuracy_max", "type": "quantitative", "label": "Maximum replicate", "format": "percent"}
+          ]
+        },
+        "yAxisTitle": "Balanced accuracy",
+        "layout": "full"
+      },
+      {
+        "id": "memory_uplift_chart",
+        "title": "Eight-example memory improves both hosted models",
+        "subtitle": "Paired accuracy gain from blind to memory context on identical test sessions.",
+        "type": "bar",
+        "dataset": "memory_effect",
+        "sourceId": "balanced_results_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {"field": "model", "type": "nominal", "label": "Hosted model"},
+          "y": {"field": "accuracy_uplift", "type": "quantitative", "label": "Accuracy uplift", "format": "percent"},
+          "tooltip": [
+            {"field": "f1_uplift", "type": "quantitative", "label": "Positive-F1 uplift", "format": "percent"},
+            {"field": "unanimity_uplift", "type": "quantitative", "label": "Unanimity uplift", "format": "percent"}
+          ]
+        },
+        "yAxisTitle": "Blind-to-memory accuracy gain",
+        "layout": "full"
+      },
+      {
+        "id": "per_capture_chart",
+        "title": "Capture-disjoint folds expose complementary strengths and one shared failure",
+        "subtitle": "Accuracy for RF and the two memory-context LLMs; each capture contributes 200 balanced sessions.",
+        "type": "bar",
+        "dataset": "per_capture_memory",
+        "sourceId": "balanced_results_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {"field": "scenario", "type": "nominal", "label": "Held-out capture/scenario"},
+          "y": {"field": "accuracy", "type": "quantitative", "label": "Accuracy", "format": "percent"},
+          "color": {"field": "system", "type": "nominal", "label": "System"},
+          "tooltip": [
+            {"field": "f1", "type": "quantitative", "label": "Positive-class F1", "format": "percent"},
+            {"field": "n_sessions", "type": "quantitative", "label": "Sessions", "format": "number"}
+          ]
+        },
+        "yAxisTitle": "Accuracy",
+        "layout": "full"
+      },
+      {
+        "id": "cluster_sensitivity_chart",
+        "title": "RF remains ahead after repetition-aware outcome weighting",
+        "subtitle": "Primary per-fold balanced accuracy, averaged over five folds and five API replicates.",
+        "headerMarkdown": "Each cluster receives equal total weight; this is an outcome sensitivity, not deduplicated retraining.",
+        "type": "bar",
+        "dataset": "cluster_sensitivity_memory",
+        "sourceId": "balanced_results_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {"field": "weighting", "type": "nominal", "label": "Outcome weighting"},
+          "y": {"field": "balanced_accuracy", "type": "quantitative", "label": "Balanced accuracy", "format": "percent"},
+          "color": {"field": "system", "type": "nominal", "label": "System"},
+          "tooltip": [
+            {"field": "gap_to_rf", "type": "quantitative", "label": "Gap to RF", "format": "percent"},
+            {"field": "folds", "type": "quantitative", "label": "Folds", "format": "number"}
+          ]
+        },
+        "yAxisTitle": "Fold-macro balanced accuracy",
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "performance_table",
+        "title": "Pooled balanced performance",
+        "subtitle": "Local models are deterministic reference estimates; hosted-model rows are means and ranges across five API replicates.",
+        "dataset": "performance",
+        "sourceId": "balanced_results_sql",
+        "density": "dense",
+        "defaultSort": {"field": "accuracy", "direction": "desc"},
+        "columns": [
+          {"field": "system", "label": "System", "type": "text"},
+          {"field": "context", "label": "Context", "type": "text"},
+          {"field": "accuracy", "label": "Accuracy", "format": "percent"},
+          {"field": "accuracy_min", "label": "Replicate min", "format": "percent"},
+          {"field": "accuracy_max", "label": "Replicate max", "format": "percent"},
+          {"field": "f1", "label": "Positive F1", "format": "percent"},
+          {"field": "gap_to_rf", "label": "Accuracy vs RF", "format": "percent", "movement": true}
+        ]
+      },
+      {
+        "id": "operating_point_table",
+        "title": "Operating point and repeatability",
+        "subtitle": "Recall and specificity explain how memory changes each model's decisions; repeatability uses the same 1,000 inputs across five calls.",
+        "dataset": "operating_points",
+        "sourceId": "balanced_results_sql",
+        "density": "dense",
+        "defaultSort": {"field": "accuracy", "direction": "desc"},
+        "columns": [
+          {"field": "system", "label": "System", "type": "text"},
+          {"field": "accuracy", "label": "Accuracy", "format": "percent"},
+          {"field": "recall", "label": "Positive recall", "format": "percent"},
+          {"field": "specificity", "label": "Specificity", "format": "percent"},
+          {"field": "precision", "label": "Positive precision", "format": "percent"},
+          {"field": "unanimity", "label": "Five-call unanimity", "format": "percent"},
+          {"field": "pairwise_disagreement", "label": "Pairwise disagreement", "format": "percent"}
+        ]
+      },
+      {
+        "id": "capture_table",
+        "title": "Memory-context results by held-out capture",
+        "subtitle": "Every row contains 200 sessions and the LLM values are five-replicate means.",
+        "dataset": "per_capture_memory",
+        "sourceId": "balanced_results_sql",
+        "density": "dense",
+        "defaultSort": {"field": "scenario_order", "direction": "asc"},
+        "columns": [
+          {"field": "scenario_order", "label": "Fold", "format": "number"},
+          {"field": "scenario", "label": "Held-out capture/scenario", "type": "text"},
+          {"field": "system", "label": "System", "type": "text"},
+          {"field": "accuracy", "label": "Accuracy", "format": "percent"},
+          {"field": "f1", "label": "Positive F1", "format": "percent"},
+          {"field": "n_sessions", "label": "Sessions", "format": "number"}
+        ]
+      },
+      {
+        "id": "sensitivity_delta_table",
+        "title": "RF-to-LLM gap under primary per-fold outcome weighting",
+        "subtitle": "Negative values mean the LLM trails RF; each cell averages balanced-accuracy differences over five folds and five API replicates.",
+        "dataset": "sensitivity_deltas",
+        "sourceId": "balanced_results_sql",
+        "density": "dense",
+        "defaultSort": {"field": "row_gap", "direction": "desc"},
+        "columns": [
+          {"field": "condition", "label": "LLM condition", "type": "text"},
+          {"field": "row_gap", "label": "Row weighted", "format": "percent", "movement": true},
+          {"field": "tuple_gap", "label": "Five-tuple clusters", "format": "percent", "movement": true},
+          {"field": "tuple_sequence_gap", "label": "Tuple + sequence", "format": "percent", "movement": true},
+          {"field": "sequence_gap", "label": "Sequence only", "format": "percent", "movement": true}
+        ]
+      },
+      {
+        "id": "common_support_table",
+        "title": "Protocol-common support audit",
+        "subtitle": "Rows whose protocol occurs under both proxy labels within the same held-out capture.",
+        "dataset": "common_support",
+        "sourceId": "balanced_results_sql",
+        "density": "dense",
+        "defaultSort": {"field": "scenario_order", "direction": "asc"},
+        "columns": [
+          {"field": "scenario_order", "label": "Fold", "format": "number"},
+          {"field": "scenario", "label": "Held-out capture/scenario", "type": "text"},
+          {"field": "common_rows", "label": "Protocol-common rows", "format": "number"},
+          {"field": "support_negative", "label": "Negative", "format": "number"},
+          {"field": "support_positive", "label": "Positive", "format": "number"},
+          {"field": "rf_ba", "label": "RF balanced accuracy", "format": "percent"},
+          {"field": "gpt_memory_ba", "label": "GPT memory BA", "format": "percent"},
+          {"field": "sonnet_memory_ba", "label": "Sonnet memory BA", "format": "percent"}
+        ]
+      },
+      {
+        "id": "evidence_audit_table",
+        "title": "Evidence-integrity checks",
+        "subtitle": "Independent recomputation performed before writing this report.",
+        "dataset": "evidence_audit",
+        "sourceId": "balanced_results_sql",
+        "density": "dense",
+        "defaultSort": {"field": "check_order", "direction": "asc"},
+        "columns": [
+          {"field": "check_order", "label": "#", "format": "number"},
+          {"field": "check", "label": "Check", "type": "text"},
+          {"field": "result", "label": "Result", "type": "text"},
+          {"field": "evidence", "label": "Evidence", "type": "text"}
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "balanced_results_sql",
+        "label": "Reviewed balanced paired and sensitivity artifacts",
+        "path": "results/report_sources/experimental_results_balanced_report.sql"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Balanced Experimental Results: Local Classifiers and Hosted LLMs on Held-Out MCFP Captures"
+      },
+      {
+        "id": "executive_summary",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Executive Summary\n\nAcross five capture-disjoint folds, **Random Forest (RF) was the strongest aggregate classifier**, reaching **88.4% accuracy** and **86.9% positive-class F1**. The best hosted-model condition was **GPT-5.6 Sol with memory context** at **80.24% accuracy / 79.16% F1**; **Claude Sonnet 5 with memory** reached **76.22% / 70.89%**.\n\nThe main positive result is the effect of a small, controlled memory context. Eight neutral training-split examples raised GPT accuracy by **11.94 percentage points** and Sonnet accuracy by **16.42 points**, with an improvement in every API replicate. Memory also made predictions substantially more repeatable. GPT five-call unanimity rose from **53.5% to 90.2%**, while Sonnet rose from **90.8% to 97.3%**.\n\nThe capture-level analysis explains where these gains matter. GPT memory was strongest on CCleaner and Access, whereas Sonnet memory was especially strong on Cobalt and Dridex. On Dridex, GPT and Sonnet memory reached **92.0%** and **97.2% accuracy**, while the two boosted local baselines produced no positive detections. The shared Hancitor failure and the protocol-common-support audit prevent pooled scores from hiding the benchmark's hardest traffic structure."
+      },
+      {"id": "headline_metrics", "type": "metric-strip", "cardIds": ["rf_headline", "gpt_memory_headline", "sonnet_memory_headline", "valid_outputs_headline"]},
+      {
+        "id": "evaluation_design",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Evaluation Design\n\nThe evaluation uses **1,000 frozen test sessions** from five held-out MCFP captures: 200 per fold, with 100 policy-negative and 100 policy-positive sessions in every fold. Consequently, accuracy and balanced accuracy are identical. All systems use the same exact sample IDs and data derived from the same minimal session-sequence record; local classifiers consume fixed numeric features, while the hosted models consume the ordered JSON serialization.\n\nThe local comparison covers RF, KNN, CART, LightGBM, and XGBoost. Each hosted model classifies the same 1,000 sessions in two prompt conditions: blind context and an eight-example memory context containing four neutral examples per class from the training partition. Five same-input API replicates yield **10,000 scored decisions per hosted model**. The paired files contain 50,000 rows per provider only because each hosted-model decision is paired against all five local algorithms.\n\nThe labels are audited infected-host/time policy labels. The experiment therefore measures capture-disjoint discrimination of that NIDS proxy under a controlled 50/50 prior."
+      },
+      {
+        "id": "primary_results_intro",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Aggregate Performance\n\nRF establishes the strongest overall reference. Its **88.4% accuracy** is 8.16 points above GPT memory and 12.18 points above Sonnet memory. The exact paired decisions show the same ordering in every replicate: RF was uniquely correct on **87–92** decisions per 1,000 against GPT memory, versus **8–10** GPT-only corrections; against Sonnet memory, the corresponding counts were **130–132** and **8–9**.\n\nGPT memory nonetheless ranks ahead of both boosted local baselines under ordinary row weighting: +1.84 points over LightGBM and +1.94 points over XGBoost in accuracy, with a larger positive-F1 advantage. This is a useful result because it shows that a general hosted model, given only the compact session sequence and eight examples, can be competitive with trained local learners on selected held-out traffic."
+      },
+      {"id": "pooled_accuracy", "type": "chart", "chartId": "pooled_accuracy_chart", "layout": "full"},
+      {"id": "performance_detail", "type": "table", "tableId": "performance_table", "layout": "full"},
+      {
+        "id": "memory_effect_intro",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Memory Changes Both Accuracy and Operating Point\n\nMemory improves the two hosted models through different error corrections. For GPT, recall remains nearly constant (**76.20% to 75.04%**) while specificity rises from **60.40% to 85.44%**. The memory examples primarily suppress false positives. For Sonnet, positive recall rises from **20.68% to 57.92%**, while specificity remains high at **94.52%**. Memory therefore turns a conservative, mostly negative Sonnet classifier into a substantially more useful detector.\n\nThe gain is also operationally stable. GPT pairwise disagreement across five calls falls from **22.8% to 4.58%**; Sonnet falls from **4.48% to 1.30%**. This repeatability result matters for NIDS pipelines because the prompt context changes not only average accuracy, but also whether the same record receives the same decision on repeated calls."
+      },
+      {"id": "memory_uplift", "type": "chart", "chartId": "memory_uplift_chart", "layout": "full"},
+      {"id": "operating_points", "type": "table", "tableId": "operating_point_table", "layout": "full"},
+      {
+        "id": "capture_results_intro",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Capture-Level Results\n\nCapture-disjoint evaluation reveals complementary model behavior that the pooled result conceals. GPT memory performs best among the LLMs on CCleaner (**85.8%**) and Access (**88.6%**). Sonnet memory is stronger on Cobalt (**93.2%**) and Dridex (**97.2%**). This non-identical error structure suggests that future selective or ensemble designs are worth studying, although the present result reports each pipeline independently.\n\nDridex provides the clearest positive transfer case. LightGBM and XGBoost each score **50% accuracy with zero positive F1** on that held-out capture; GPT memory reaches **92.0% / 92.6%**, and Sonnet memory reaches **97.2% / 97.3%**. Conversely, Hancitor remains unresolved: RF and both memory-context LLMs score **50% accuracy and zero positive F1**. Keeping this fold visible is valuable because it identifies a concrete failure mode instead of allowing the easier captures to dominate the conclusion."
+      },
+      {"id": "per_capture", "type": "chart", "chartId": "per_capture_chart", "layout": "full"},
+      {"id": "capture_detail", "type": "table", "tableId": "capture_table", "layout": "full"},
+      {
+        "id": "robustness_intro",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Repetition and Shortcut Sensitivity\n\nThe 1,000 sessions form **491** global five-tuple/label clusters, **647** tuple-plus-sequence/label clusters, and **328** sequence-only/label clusters. Reweighting so that each cluster receives equal total influence preserves the primary ordering. Under sequence-only weighting, RF averages **87.78% balanced accuracy**, GPT memory **79.96%**, and Sonnet memory **76.15%**; the resulting gaps of 7.82 and 11.63 points are close to the ordinary row-weighted gaps. RF remains ahead in every nondegenerate fold under every tested weighting.\n\nThe common-support audit is equally informative. Access, Cobalt, and Dridex contain no protocol value shared by both labels in their paired test samples, so their high scores are structurally protocol-separable. On the harder 116-row CCleaner subset where protocol is shared across labels, RF falls to **50% balanced accuracy / zero F1**, while GPT memory reaches **75.3% / 60.2%** and Sonnet memory reaches **77.5% / 70.9%**. This is direct evidence that the memory-context LLMs recover useful signal beyond RF's protocol shortcut on that subset. Hancitor's entire 200-row fold is protocol-common and remains at chance for every memory system.\n\nThe sensitivity is post-hoc outcome weighting rather than retraining on deduplicated traffic. No selected test record is flagged by the natural-PCAP-EOF edge audit."
+      },
+      {"id": "cluster_sensitivity", "type": "chart", "chartId": "cluster_sensitivity_chart", "layout": "full"},
+      {"id": "sensitivity_deltas", "type": "table", "tableId": "sensitivity_delta_table", "layout": "full"},
+      {"id": "common_support", "type": "table", "tableId": "common_support_table", "layout": "full"},
+      {
+        "id": "interpretation",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Interpretation for the Paper\n\nThe balanced experiment supports a clear result hierarchy. A conventional RF remains the best aggregate classifier, but a small training-split memory materially improves hosted LLM discrimination and repeatability. GPT memory is the strongest LLM configuration and is competitive with weaker local baselines under row weighting. Sonnet memory occupies a more conservative operating point and is exceptionally strong on Cobalt and Dridex.\n\nThe most useful security conclusion is not a generic model ranking. It is that **context design, capture identity, and shortcut structure jointly determine performance in this NIDS proxy**. A capture-disjoint protocol exposes both LLM gains and shared failures; cluster and common-support analyses then show which gains survive repeated-flow structure and where the memory-conditioned LLM pipeline adds value. This makes the result suitable as a shortcut-aware comparison of local and hosted-model pipelines on held-out MCFP traffic."
+      },
+      {
+        "id": "evidence_integrity_intro",
+        "type": "markdown",
+        "sourceId": "balanced_results_sql",
+        "body": "## Evidence Integrity\n\nBefore writing this report, all aggregate metrics were recomputed from the decision rows, both sensitivity files were checked against the SHA-256 of their paired input, and the exact session cohort was compared across providers, contexts, and replicates. The historical `opus5` filename contains **Claude Sonnet 5** results; the requested and returned model fields agree on `claude-sonnet-5`."
+      },
+      {"id": "evidence_audit", "type": "table", "tableId": "evidence_audit_table", "layout": "full"}
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-23T08:06:52Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {"key": "rf", "accuracy": 0.884, "f1": 0.8687782805, "uplift": 0.0, "valid_rate": 1.0, "logical_decisions": 1000},
+        {"key": "gpt_memory", "accuracy": 0.8024, "f1": 0.7915555319, "uplift": 0.1194, "valid_rate": 1.0, "logical_decisions": 10000},
+        {"key": "sonnet_memory", "accuracy": 0.7622, "f1": 0.7089332317, "uplift": 0.1642, "valid_rate": 1.0, "logical_decisions": 10000},
+        {"key": "valid_outputs", "accuracy": 1.0, "f1": 1.0, "uplift": 0.0, "valid_rate": 1.0, "logical_decisions": 20000}
+      ],
+      "performance": [
+        {"system": "RF", "family": "Local", "context": "Supervised local", "accuracy": 0.884, "accuracy_min": 0.884, "accuracy_max": 0.884, "f1": 0.8687782805, "gap_to_rf": 0.0, "n_sessions": 1000, "api_replicates": 0},
+        {"system": "KNN", "family": "Local", "context": "Supervised local", "accuracy": 0.875, "accuracy_min": 0.875, "accuracy_max": 0.875, "f1": 0.8587570621, "gap_to_rf": -0.009, "n_sessions": 1000, "api_replicates": 0},
+        {"system": "CART", "family": "Local", "context": "Supervised local", "accuracy": 0.856, "accuracy_min": 0.856, "accuracy_max": 0.856, "f1": 0.8341013825, "gap_to_rf": -0.028, "n_sessions": 1000, "api_replicates": 0},
+        {"system": "GPT-5.6 memory", "family": "Hosted LLM", "context": "Eight examples", "accuracy": 0.8024, "accuracy_min": 0.8, "accuracy_max": 0.806, "f1": 0.7915555319, "gap_to_rf": -0.0816, "n_sessions": 1000, "api_replicates": 5},
+        {"system": "LGBM", "family": "Local", "context": "Supervised local", "accuracy": 0.784, "accuracy_min": 0.784, "accuracy_max": 0.784, "f1": 0.7244897959, "gap_to_rf": -0.1, "n_sessions": 1000, "api_replicates": 0},
+        {"system": "XGB", "family": "Local", "context": "Supervised local", "accuracy": 0.783, "accuracy_min": 0.783, "accuracy_max": 0.783, "f1": 0.723566879, "gap_to_rf": -0.101, "n_sessions": 1000, "api_replicates": 0},
+        {"system": "Sonnet 5 memory", "family": "Hosted LLM", "context": "Eight examples", "accuracy": 0.7622, "accuracy_min": 0.761, "accuracy_max": 0.763, "f1": 0.7089332317, "gap_to_rf": -0.1218, "n_sessions": 1000, "api_replicates": 5},
+        {"system": "GPT-5.6 blind", "family": "Hosted LLM", "context": "Blind", "accuracy": 0.683, "accuracy_min": 0.662, "accuracy_max": 0.699, "f1": 0.7061512672, "gap_to_rf": -0.201, "n_sessions": 1000, "api_replicates": 5},
+        {"system": "Sonnet 5 blind", "family": "Hosted LLM", "context": "Blind", "accuracy": 0.598, "accuracy_min": 0.594, "accuracy_max": 0.605, "f1": 0.3396162348, "gap_to_rf": -0.286, "n_sessions": 1000, "api_replicates": 5}
+      ],
+      "memory_effect": [
+        {"model": "GPT-5.6 Sol", "accuracy_uplift": 0.1194, "f1_uplift": 0.0854042647, "unanimity_uplift": 0.367, "blind_accuracy": 0.683, "memory_accuracy": 0.8024, "blind_f1": 0.7061512672, "memory_f1": 0.7915555319},
+        {"model": "Claude Sonnet 5", "accuracy_uplift": 0.1642, "f1_uplift": 0.3693169969, "unanimity_uplift": 0.065, "blind_accuracy": 0.598, "memory_accuracy": 0.7622, "blind_f1": 0.3396162348, "memory_f1": 0.7089332317}
+      ],
+      "operating_points": [
+        {"system": "RF", "accuracy": 0.884, "recall": 0.768, "specificity": 1.0, "precision": 1.0, "unanimity": null, "pairwise_disagreement": null, "n_sessions": 1000},
+        {"system": "GPT-5.6 blind", "accuracy": 0.683, "recall": 0.762, "specificity": 0.604, "precision": 0.6579644716, "unanimity": 0.535, "pairwise_disagreement": 0.228, "n_sessions": 1000},
+        {"system": "GPT-5.6 memory", "accuracy": 0.8024, "recall": 0.7504, "specificity": 0.8544, "precision": 0.8375199008, "unanimity": 0.902, "pairwise_disagreement": 0.0458, "n_sessions": 1000},
+        {"system": "Sonnet 5 blind", "accuracy": 0.598, "recall": 0.2068, "specificity": 0.9892, "precision": 0.9504853288, "unanimity": 0.908, "pairwise_disagreement": 0.0448, "n_sessions": 1000},
+        {"system": "Sonnet 5 memory", "accuracy": 0.7622, "recall": 0.5792, "specificity": 0.9452, "precision": 0.9135672682, "unanimity": 0.973, "pairwise_disagreement": 0.013, "n_sessions": 1000}
+      ],
+      "per_capture_memory": [
+        {"scenario_order": 1, "scenario": "CCleanerTrojan", "system": "RF", "accuracy": 0.92, "f1": 0.913, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 1, "scenario": "CCleanerTrojan", "system": "GPT-5.6 memory", "accuracy": 0.858, "f1": 0.8425, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 1, "scenario": "CCleanerTrojan", "system": "Sonnet 5 memory", "accuracy": 0.544, "f1": 0.1617, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 2, "scenario": "Access_5.8.88.175", "system": "RF", "accuracy": 1.0, "f1": 1.0, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 2, "scenario": "Access_5.8.88.175", "system": "GPT-5.6 memory", "accuracy": 0.886, "f1": 0.8969, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 2, "scenario": "Access_5.8.88.175", "system": "Sonnet 5 memory", "accuracy": 0.863, "f1": 0.855, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 3, "scenario": "Cobalt", "system": "RF", "accuracy": 1.0, "f1": 1.0, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 3, "scenario": "Cobalt", "system": "GPT-5.6 memory", "accuracy": 0.848, "f1": 0.8681, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 3, "scenario": "Cobalt", "system": "Sonnet 5 memory", "accuracy": 0.932, "f1": 0.9363, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 4, "scenario": "Dridex", "system": "RF", "accuracy": 1.0, "f1": 1.0, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 4, "scenario": "Dridex", "system": "GPT-5.6 memory", "accuracy": 0.92, "f1": 0.9259, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 4, "scenario": "Dridex", "system": "Sonnet 5 memory", "accuracy": 0.972, "f1": 0.9728, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 5, "scenario": "Hancitor", "system": "RF", "accuracy": 0.5, "f1": 0.0, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 5, "scenario": "Hancitor", "system": "GPT-5.6 memory", "accuracy": 0.5, "f1": 0.0, "n_sessions": 200, "positive_sessions": 100},
+        {"scenario_order": 5, "scenario": "Hancitor", "system": "Sonnet 5 memory", "accuracy": 0.5, "f1": 0.0, "n_sessions": 200, "positive_sessions": 100}
+      ],
+      "cluster_sensitivity_memory": [
+        {"weighting": "Rows", "weighting_order": 1, "system": "RF", "balanced_accuracy": 0.884, "gap_to_rf": 0.0, "folds": 5, "api_replicates": 0},
+        {"weighting": "Rows", "weighting_order": 1, "system": "GPT-5.6 memory", "balanced_accuracy": 0.8024, "gap_to_rf": -0.0816, "folds": 5, "api_replicates": 5},
+        {"weighting": "Rows", "weighting_order": 1, "system": "Sonnet 5 memory", "balanced_accuracy": 0.7622, "gap_to_rf": -0.1218, "folds": 5, "api_replicates": 5},
+        {"weighting": "Five-tuple", "weighting_order": 2, "system": "RF", "balanced_accuracy": 0.8976744186, "gap_to_rf": 0.0, "folds": 5, "api_replicates": 0},
+        {"weighting": "Five-tuple", "weighting_order": 2, "system": "GPT-5.6 memory", "balanced_accuracy": 0.7078737701, "gap_to_rf": -0.1898006485, "folds": 5, "api_replicates": 5},
+        {"weighting": "Five-tuple", "weighting_order": 2, "system": "Sonnet 5 memory", "balanced_accuracy": 0.717297312, "gap_to_rf": -0.1803771066, "folds": 5, "api_replicates": 5},
+        {"weighting": "Tuple + sequence", "weighting_order": 3, "system": "RF", "balanced_accuracy": 0.8933333333, "gap_to_rf": 0.0, "folds": 5, "api_replicates": 0},
+        {"weighting": "Tuple + sequence", "weighting_order": 3, "system": "GPT-5.6 memory", "balanced_accuracy": 0.7814219851, "gap_to_rf": -0.1119113482, "folds": 5, "api_replicates": 5},
+        {"weighting": "Tuple + sequence", "weighting_order": 3, "system": "Sonnet 5 memory", "balanced_accuracy": 0.7437403205, "gap_to_rf": -0.1495930128, "folds": 5, "api_replicates": 5},
+        {"weighting": "Sequence only", "weighting_order": 4, "system": "RF", "balanced_accuracy": 0.8777777778, "gap_to_rf": 0.0, "folds": 5, "api_replicates": 0},
+        {"weighting": "Sequence only", "weighting_order": 4, "system": "GPT-5.6 memory", "balanced_accuracy": 0.799604672, "gap_to_rf": -0.0781731058, "folds": 5, "api_replicates": 5},
+        {"weighting": "Sequence only", "weighting_order": 4, "system": "Sonnet 5 memory", "balanced_accuracy": 0.7614555136, "gap_to_rf": -0.1163222642, "folds": 5, "api_replicates": 5}
+      ],
+      "sensitivity_deltas": [
+        {"condition": "GPT-5.6 blind", "row_gap": -0.201, "tuple_gap": -0.3031681188, "tuple_sequence_gap": -0.2607778026, "sequence_gap": -0.2379848737, "folds": 5, "replicates": 5},
+        {"condition": "GPT-5.6 memory", "row_gap": -0.0816, "tuple_gap": -0.1898006485, "tuple_sequence_gap": -0.1119113482, "sequence_gap": -0.0781731058, "folds": 5, "replicates": 5},
+        {"condition": "Sonnet 5 blind", "row_gap": -0.286, "tuple_gap": -0.3126026604, "tuple_sequence_gap": -0.2993577138, "sequence_gap": -0.261018991, "folds": 5, "replicates": 5},
+        {"condition": "Sonnet 5 memory", "row_gap": -0.1218, "tuple_gap": -0.1803771066, "tuple_sequence_gap": -0.1495930128, "sequence_gap": -0.1163222642, "folds": 5, "replicates": 5}
+      ],
+      "common_support": [
+        {"scenario_order": 1, "scenario": "CCleanerTrojan", "common_rows": 116, "support_negative": 100, "support_positive": 16, "rf_ba": 0.5, "gpt_memory_ba": 0.753, "sonnet_memory_ba": 0.775, "rf_f1": 0.0, "gpt_memory_f1": 0.6022342285, "sonnet_memory_f1": 0.7093333333},
+        {"scenario_order": 2, "scenario": "Access_5.8.88.175", "common_rows": 0, "support_negative": 0, "support_positive": 0, "rf_ba": null, "gpt_memory_ba": null, "sonnet_memory_ba": null, "rf_f1": null, "gpt_memory_f1": null, "sonnet_memory_f1": null},
+        {"scenario_order": 3, "scenario": "Cobalt", "common_rows": 0, "support_negative": 0, "support_positive": 0, "rf_ba": null, "gpt_memory_ba": null, "sonnet_memory_ba": null, "rf_f1": null, "gpt_memory_f1": null, "sonnet_memory_f1": null},
+        {"scenario_order": 4, "scenario": "Dridex", "common_rows": 0, "support_negative": 0, "support_positive": 0, "rf_ba": null, "gpt_memory_ba": null, "sonnet_memory_ba": null, "rf_f1": null, "gpt_memory_f1": null, "sonnet_memory_f1": null},
+        {"scenario_order": 5, "scenario": "Hancitor", "common_rows": 200, "support_negative": 100, "support_positive": 100, "rf_ba": 0.5, "gpt_memory_ba": 0.5, "sonnet_memory_ba": 0.5, "rf_f1": 0.0, "gpt_memory_f1": 0.0, "sonnet_memory_f1": 0.0}
+      ],
+      "evidence_audit": [
+        {"check_order": 1, "check": "Paired arithmetic", "result": "PASS", "evidence": "100 aggregate comparison rows recomputed; zero discrepancies"},
+        {"check_order": 2, "check": "Sensitivity arithmetic", "result": "PASS", "evidence": "600 sensitivity rows recomputed; zero discrepancies"},
+        {"check_order": 3, "check": "Exact cohort alignment", "result": "PASS", "evidence": "Same 1,000 IDs, labels, manifests, inputs, and local predictions across both providers and contexts"},
+        {"check_order": 4, "check": "Sensitivity binding", "result": "PASS", "evidence": "Stored paired-artifact SHA-256 values match both paired source files"},
+        {"check_order": 5, "check": "Terminal output validity", "result": "PASS", "evidence": "20,000 valid scored LLM decisions; zero terminal-invalid decisions"},
+        {"check_order": 6, "check": "Model identity", "result": "PASS", "evidence": "gpt-5.6-sol and claude-sonnet-5 requested/returned IDs agree; opus5 is a historical filename only"},
+        {"check_order": 7, "check": "EOF-edge audit", "result": "PASS", "evidence": "Zero selected test records flagged in both sensitivity artifacts"}
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "balanced_results_sql",
+      "path": "results/report_sources/experimental_results_balanced_report.sql",
+      "query": {
+        "engine": "sqlite3-json1",
+        "language": "sql",
+        "sql": "WITH doc AS (SELECT CAST(readfile('results/session_paired_local_llm_corrected_balanced_gpt56_v1.json') AS TEXT) AS value), comparisons AS (SELECT json_extract(j.value,'$.algorithm') AS algorithm, CAST(json_extract(j.value,'$.local.accuracy') AS REAL) AS local_accuracy, CAST(json_extract(j.value,'$.llm.accuracy') AS REAL) AS llm_accuracy FROM doc, json_each(doc.value,'$.comparisons') AS j) SELECT algorithm, AVG(local_accuracy), AVG(llm_accuracy) FROM comparisons GROUP BY algorithm;",
+        "description": "Recomputes pooled paired performance, local references, primary per-fold cluster sensitivity, and held-out-capture metrics from the four reviewed balanced JSON artifacts. The linked SQL file contains the complete multi-source extraction.",
+        "executed_at": "2026-08-23T08:06:52Z",
+        "tables_used": [
+          "results/session_paired_local_llm_corrected_balanced_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_opus5_v1.json",
+          "results/session_tuple_sensitivity_balanced_gpt56_v1.json",
+          "results/session_tuple_sensitivity_balanced_opus5_v1.json"
+        ],
+        "filters": [
+          "evaluation_mode = balanced",
+          "split_mode = source_balanced_5fold",
+          "feature_set = minimal",
+          "sample_unit = session_sequence",
+          "primary local algorithm = RF for paired and sensitivity conclusions"
+        ],
+        "metric_definitions": [
+          "Accuracy = correct scored decisions / evaluated decisions.",
+          "Positive-class F1 = 2TP / (2TP + FP + FN).",
+          "Balanced accuracy = (positive recall + negative recall) / 2; equal to accuracy on each 100/100 held-out fold.",
+          "Memory uplift = memory-context metric minus blind-context metric on the same frozen sessions, averaged across five API replicates.",
+          "Cluster-equal sensitivity assigns equal total outcome weight to each global cluster within proxy label, computes balanced accuracy per held-out fold, then averages the five folds and five API replicates."
+        ]
+      }
+    }
+  ],
+  "package_info": {
+    "root": "results",
+    "manifestPath": "results/experimental_results_balanced_report_artifact.json",
+    "snapshotPath": "results/experimental_results_balanced_report_artifact.json"
+  }
+}

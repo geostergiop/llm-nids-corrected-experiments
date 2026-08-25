@@ -1,0 +1,833 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "Mercury versus Minimal Features in Corrected Balanced LLM Evaluation",
+    "description": "Exact same-session feature-family comparison for GPT-5.6 Sol and Claude Sonnet 5.",
+    "generatedAt": "2026-08-24T22:31:02Z",
+    "cards": [
+      {
+        "id": "gpt_blind",
+        "description": "Mercury minus minimal over common replicate indices 0\u20132.",
+        "dataset": "headline",
+        "filter": {
+          "key": "gpt_blind"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "GPT blind accuracy delta (pp)",
+            "field": "delta_pp",
+            "format": "number",
+            "signed": true
+          },
+          {
+            "label": "F1 delta (pp)",
+            "field": "f1_delta_pp",
+            "format": "number",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "gpt_memory",
+        "description": "Memory-conditioned GPT changes little.",
+        "dataset": "headline",
+        "filter": {
+          "key": "gpt_memory"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "GPT memory accuracy delta (pp)",
+            "field": "delta_pp",
+            "format": "number",
+            "signed": true
+          },
+          {
+            "label": "F1 delta (pp)",
+            "field": "f1_delta_pp",
+            "format": "number",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "sonnet_blind",
+        "description": "Mercury makes blind Sonnet nearly negative-only.",
+        "dataset": "headline",
+        "filter": {
+          "key": "sonnet_blind"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "Sonnet blind accuracy delta (pp)",
+            "field": "delta_pp",
+            "format": "number",
+            "signed": true
+          },
+          {
+            "label": "F1 delta (pp)",
+            "field": "f1_delta_pp",
+            "format": "number",
+            "signed": true
+          }
+        ]
+      },
+      {
+        "id": "sonnet_memory",
+        "description": "Memory largely neutralizes Sonnet's representation sensitivity.",
+        "dataset": "headline",
+        "filter": {
+          "key": "sonnet_memory"
+        },
+        "sourceId": "corrected_comparisons_sql",
+        "metrics": [
+          {
+            "label": "Sonnet memory accuracy delta (pp)",
+            "field": "delta_pp",
+            "format": "number",
+            "signed": true
+          },
+          {
+            "label": "F1 delta (pp)",
+            "field": "f1_delta_pp",
+            "format": "number",
+            "signed": true
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "feature_accuracy",
+        "title": "Mercury causes a model-by-context interaction",
+        "subtitle": "Bars are means over common replicate indices 0\u20132 on exactly the same 1,000 sessions.",
+        "type": "bar",
+        "dataset": "cross_feature",
+        "sourceId": "corrected_comparisons_sql",
+        "valueFormat": "percent",
+        "encodings": {
+          "x": {
+            "field": "condition",
+            "type": "nominal",
+            "label": "Condition"
+          },
+          "y": {
+            "field": "accuracy",
+            "type": "quantitative",
+            "label": "Accuracy",
+            "format": "percent"
+          },
+          "color": {
+            "field": "feature_set",
+            "type": "nominal",
+            "label": "Feature Set"
+          },
+          "tooltip": [
+            {
+              "field": "f1_positive",
+              "type": "quantitative",
+              "label": "Positive F1",
+              "format": "percent"
+            },
+            {
+              "field": "specificity",
+              "type": "quantitative",
+              "label": "Specificity",
+              "format": "percent"
+            },
+            {
+              "field": "policy_positive_recall",
+              "type": "quantitative",
+              "label": "Positive recall",
+              "format": "percent"
+            }
+          ]
+        },
+        "layout": "full"
+      }
+    ],
+    "tables": [
+      {
+        "id": "feature_detail",
+        "title": "Matched feature-family operating points",
+        "subtitle": "All comparisons bind session IDs, labels, folds, database extraction, cohort, and partition identity.",
+        "dataset": "cross_feature",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "accuracy",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "condition",
+            "label": "Model / context",
+            "type": "text"
+          },
+          {
+            "field": "feature_set",
+            "label": "Features",
+            "type": "text"
+          },
+          {
+            "field": "accuracy",
+            "label": "Accuracy / BA",
+            "format": "percent"
+          },
+          {
+            "field": "specificity",
+            "label": "Specificity",
+            "format": "percent"
+          },
+          {
+            "field": "policy_positive_recall",
+            "label": "Positive recall",
+            "format": "percent"
+          },
+          {
+            "field": "f1_positive",
+            "label": "Positive F1",
+            "format": "percent"
+          }
+        ],
+        "layout": "full"
+      },
+      {
+        "id": "feature_deltas",
+        "title": "Mercury minus minimal",
+        "subtitle": "Percentage-point deltas use the same three API replicate indices on both feature sets.",
+        "dataset": "cross_feature_deltas",
+        "sourceId": "corrected_comparisons_sql",
+        "density": "dense",
+        "defaultSort": {
+          "field": "accuracy_delta_pp",
+          "direction": "desc"
+        },
+        "columns": [
+          {
+            "field": "condition",
+            "label": "Model / context",
+            "type": "text"
+          },
+          {
+            "field": "accuracy_delta_pp",
+            "label": "Accuracy delta (pp)",
+            "format": "number"
+          },
+          {
+            "field": "f1_delta_pp",
+            "label": "F1 delta (pp)",
+            "format": "number"
+          },
+          {
+            "field": "specificity_delta_pp",
+            "label": "Specificity delta (pp)",
+            "format": "number"
+          },
+          {
+            "field": "recall_delta_pp",
+            "label": "Recall delta (pp)",
+            "format": "number"
+          }
+        ],
+        "layout": "full"
+      }
+    ],
+    "sources": [
+      {
+        "id": "corrected_comparisons_sql",
+        "label": "Corrected experiment comparison extraction",
+        "path": "results/report_sources/corrected_research_comparisons_20260825.sql"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# Mercury versus Minimal Features in Corrected Balanced LLM Evaluation"
+      },
+      {
+        "id": "summary",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Technical Summary\n\nMercury changes performance through a pronounced **model \u00d7 context interaction**. For blind GPT, accuracy rises from **68.53% to 82.03%** (+13.50 points) and positive F1 rises by 12.93 points. For blind Sonnet, accuracy falls from **60.0% to 50.13%** and F1 collapses from 34.34% to 1.06%. Under eight-example memory, the feature effect is small: GPT loses 1.13 accuracy points, while Sonnet gains 1.07.\n\nThe result rules out a universal feature-family ranking. Mercury is highly useful for blind GPT, harmful for blind Sonnet, and largely redundant once labeled memory constrains the decision policy."
+      },
+      {
+        "id": "cards",
+        "type": "metric-strip",
+        "cardIds": [
+          "gpt_blind",
+          "gpt_memory",
+          "sonnet_blind",
+          "sonnet_memory"
+        ]
+      },
+      {
+        "id": "design",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Exact Matching\n\nEach feature family uses the same 1,000 held-out sessions, labels, five folds, database extraction fingerprint, cohort hash, and partition identities. Minimal has five completed API replicates and Mercury has three; the formal cross-feature comparison independently validates both complete artifacts and pairs only common indices 0\u20132, yielding 6,000 exact paired identities per provider (12,000 underlying decisions). Indices align analytically; the calls are not synchronized random draws."
+      },
+      {
+        "id": "result_intro",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Representation Changes the Operating Point\n\nMercury raises blind GPT recall from 76.5% to 92.7%, while specificity also improves from 60.6% to 71.3%. Blind Sonnet moves the opposite way: specificity rises to 99.7%, but recall falls to 0.53%. Thus the same representation change improves GPT's observed operating point while shifting Sonnet toward near-all-negative predictions."
+      },
+      {
+        "id": "chart",
+        "type": "chart",
+        "chartId": "feature_accuracy",
+        "layout": "full"
+      },
+      {
+        "id": "table1",
+        "type": "table",
+        "tableId": "feature_detail",
+        "layout": "full"
+      },
+      {
+        "id": "table2",
+        "type": "table",
+        "tableId": "feature_deltas",
+        "layout": "full"
+      },
+      {
+        "id": "memory",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Memory Dampens Feature Sensitivity\n\nWith eight neutral training-split examples, GPT reaches 80.23% on minimal and 79.10% on Mercury; Sonnet reaches 76.23% and 77.30%. The memory prompt changes the role of the representation: Mercury no longer yields GPT's blind gain, and it rescues Sonnet from its near-all-negative blind policy. This supports treating prompt context and feature representation as interacting design choices rather than independent knobs."
+      },
+      {
+        "id": "finding",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Paper Finding\n\n**Feature engineering is model- and context-dependent.** Mercury is a strong zero-shot aid for GPT-5.6, a strong zero-shot failure mode for Sonnet 5, and nearly neutral for both models under labeled memory. Report this interaction directly; averaging providers or contexts would erase the central result."
+      },
+      {
+        "id": "definitions_scope",
+        "type": "markdown",
+        "sourceId": "corrected_comparisons_sql",
+        "body": "## Definitions, Robustness, and Scope\n\nBalanced accuracy is the mean of specificity and policy-positive recall; positive-class F1 treats the audited policy-positive label as the positive class. Labels implement the infected-host/time policy proxy rather than forensic connection-level attribution. API replicates are repeated calls on the same held-out sessions, not independent samples, so comparisons are descriptive and paired rather than iid significance tests. Equal-cluster weighting and common-support subsets are post-hoc outcome sensitivities and do not retrain the models. Wherever Phase 8 appears, its conditions are up-to-N extracted-record-prefix sensitivities, not exact-N online stopping or time-to-alert measurements."
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-08-24T22:31:02Z",
+    "status": "ready",
+    "datasets": {
+      "headline": [
+        {
+          "key": "gpt_blind",
+          "delta_pp": 13.49999999999999,
+          "f1_delta_pp": 12.930127945059212
+        },
+        {
+          "key": "gpt_memory",
+          "delta_pp": -1.1333333333333306,
+          "f1_delta_pp": -0.26119536354339834
+        },
+        {
+          "key": "sonnet_blind",
+          "delta_pp": -9.866666666666667,
+          "f1_delta_pp": -33.286780543314954
+        },
+        {
+          "key": "sonnet_memory",
+          "delta_pp": 1.0666666666666713,
+          "f1_delta_pp": 0.5345787743426533
+        }
+      ],
+      "cross_feature": [
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "accuracy": 0.6853333333333333,
+          "balanced_accuracy": 0.6853333333333333,
+          "specificity": 0.606,
+          "policy_positive_recall": 0.7646666666666667,
+          "f1_positive": 0.708405880578172,
+          "accuracy_min": 0.662,
+          "accuracy_max": 0.699,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "accuracy": 0.8203333333333332,
+          "balanced_accuracy": 0.8203333333333332,
+          "specificity": 0.7133333333333333,
+          "policy_positive_recall": 0.9273333333333333,
+          "f1_positive": 0.8377071600287641,
+          "accuracy_min": 0.813,
+          "accuracy_max": 0.827,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "accuracy": 0.8023333333333333,
+          "balanced_accuracy": 0.8023333333333333,
+          "specificity": 0.852,
+          "policy_positive_recall": 0.7526666666666667,
+          "f1_positive": 0.7919959087282237,
+          "accuracy_min": 0.8,
+          "accuracy_max": 0.806,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "accuracy": 0.791,
+          "balanced_accuracy": 0.791,
+          "specificity": 0.7986666666666666,
+          "policy_positive_recall": 0.7833333333333333,
+          "f1_positive": 0.7893839550927897,
+          "accuracy_min": 0.791,
+          "accuracy_max": 0.791,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "accuracy": 0.6,
+          "balanced_accuracy": 0.6,
+          "specificity": 0.9906666666666667,
+          "policy_positive_recall": 0.20933333333333334,
+          "f1_positive": 0.3434393387769601,
+          "accuracy_min": 0.595,
+          "accuracy_max": 0.605,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "accuracy": 0.5013333333333333,
+          "balanced_accuracy": 0.5013333333333333,
+          "specificity": 0.9973333333333333,
+          "policy_positive_recall": 0.005333333333333333,
+          "f1_positive": 0.010571533343810571,
+          "accuracy_min": 0.497,
+          "accuracy_max": 0.504,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "accuracy": 0.7623333333333333,
+          "balanced_accuracy": 0.7623333333333333,
+          "specificity": 0.9446666666666665,
+          "policy_positive_recall": 0.58,
+          "f1_positive": 0.7093344571924743,
+          "accuracy_min": 0.761,
+          "accuracy_max": 0.763,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "accuracy": 0.773,
+          "balanced_accuracy": 0.773,
+          "specificity": 0.9773333333333333,
+          "policy_positive_recall": 0.5686666666666667,
+          "f1_positive": 0.7146802449359009,
+          "accuracy_min": 0.771,
+          "accuracy_max": 0.777,
+          "n_api_replicates": 3,
+          "n_unique_sessions": 1000
+        }
+      ],
+      "cross_feature_deltas": [
+        {
+          "condition": "Claude Sonnet 5 / Blind",
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "accuracy_minimal": 0.6,
+          "accuracy_mercury": 0.5013333333333333,
+          "accuracy_delta_pp": -9.866666666666667,
+          "f1_minimal": 0.3434393387769601,
+          "f1_mercury": 0.010571533343810571,
+          "f1_delta_pp": -33.286780543314954,
+          "specificity_delta_pp": 0.6666666666666599,
+          "recall_delta_pp": -20.400000000000002
+        },
+        {
+          "condition": "Claude Sonnet 5 / Memory",
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "accuracy_minimal": 0.7623333333333333,
+          "accuracy_mercury": 0.773,
+          "accuracy_delta_pp": 1.0666666666666713,
+          "f1_minimal": 0.7093344571924743,
+          "f1_mercury": 0.7146802449359009,
+          "f1_delta_pp": 0.5345787743426533,
+          "specificity_delta_pp": 3.2666666666666733,
+          "recall_delta_pp": -1.1333333333333306
+        },
+        {
+          "condition": "GPT-5.6 Sol / Blind",
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "accuracy_minimal": 0.6853333333333333,
+          "accuracy_mercury": 0.8203333333333332,
+          "accuracy_delta_pp": 13.49999999999999,
+          "f1_minimal": 0.708405880578172,
+          "f1_mercury": 0.8377071600287641,
+          "f1_delta_pp": 12.930127945059212,
+          "specificity_delta_pp": 10.733333333333327,
+          "recall_delta_pp": 16.266666666666662
+        },
+        {
+          "condition": "GPT-5.6 Sol / Memory",
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "accuracy_minimal": 0.8023333333333333,
+          "accuracy_mercury": 0.791,
+          "accuracy_delta_pp": -1.1333333333333306,
+          "f1_minimal": 0.7919959087282237,
+          "f1_mercury": 0.7893839550927897,
+          "f1_delta_pp": -0.26119536354339834,
+          "specificity_delta_pp": -5.333333333333334,
+          "recall_delta_pp": 3.066666666666662
+        }
+      ],
+      "replicates": [
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "api_replicate": 0,
+          "accuracy": 0.699,
+          "balanced_accuracy": 0.699,
+          "specificity": 0.618,
+          "policy_positive_recall": 0.78,
+          "f1_positive": 0.7215541165587419
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "api_replicate": 0,
+          "accuracy": 0.821,
+          "balanced_accuracy": 0.821,
+          "specificity": 0.704,
+          "policy_positive_recall": 0.938,
+          "f1_positive": 0.8397493285586393
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "api_replicate": 1,
+          "accuracy": 0.695,
+          "balanced_accuracy": 0.695,
+          "specificity": 0.612,
+          "policy_positive_recall": 0.778,
+          "f1_positive": 0.7183748845798708
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "api_replicate": 1,
+          "accuracy": 0.813,
+          "balanced_accuracy": 0.813,
+          "specificity": 0.706,
+          "policy_positive_recall": 0.92,
+          "f1_positive": 0.8310749774164409
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "api_replicate": 2,
+          "accuracy": 0.662,
+          "balanced_accuracy": 0.662,
+          "specificity": 0.588,
+          "policy_positive_recall": 0.736,
+          "f1_positive": 0.6852886405959032
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "api_replicate": 2,
+          "accuracy": 0.827,
+          "balanced_accuracy": 0.827,
+          "specificity": 0.73,
+          "policy_positive_recall": 0.924,
+          "f1_positive": 0.8422971741112124
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "api_replicate": 0,
+          "accuracy": 0.806,
+          "balanced_accuracy": 0.806,
+          "specificity": 0.854,
+          "policy_positive_recall": 0.758,
+          "f1_positive": 0.7962184873949579
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "api_replicate": 0,
+          "accuracy": 0.791,
+          "balanced_accuracy": 0.791,
+          "specificity": 0.796,
+          "policy_positive_recall": 0.786,
+          "f1_positive": 0.7899497487437186
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "api_replicate": 1,
+          "accuracy": 0.801,
+          "balanced_accuracy": 0.801,
+          "specificity": 0.848,
+          "policy_positive_recall": 0.754,
+          "f1_positive": 0.7911857292759706
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "api_replicate": 1,
+          "accuracy": 0.791,
+          "balanced_accuracy": 0.791,
+          "specificity": 0.802,
+          "policy_positive_recall": 0.78,
+          "f1_positive": 0.788675429726997
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "api_replicate": 2,
+          "accuracy": 0.8,
+          "balanced_accuracy": 0.8,
+          "specificity": 0.854,
+          "policy_positive_recall": 0.746,
+          "f1_positive": 0.7885835095137421
+        },
+        {
+          "provider": "GPT-5.6 Sol",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "api_replicate": 2,
+          "accuracy": 0.791,
+          "balanced_accuracy": 0.791,
+          "specificity": 0.798,
+          "policy_positive_recall": 0.784,
+          "f1_positive": 0.7895266868076536
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "api_replicate": 0,
+          "accuracy": 0.595,
+          "balanced_accuracy": 0.595,
+          "specificity": 0.99,
+          "policy_positive_recall": 0.2,
+          "f1_positive": 0.3305785123966942
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "api_replicate": 0,
+          "accuracy": 0.504,
+          "balanced_accuracy": 0.504,
+          "specificity": 1.0,
+          "policy_positive_recall": 0.008,
+          "f1_positive": 0.015873015873015872
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "api_replicate": 1,
+          "accuracy": 0.6,
+          "balanced_accuracy": 0.6,
+          "specificity": 0.994,
+          "policy_positive_recall": 0.206,
+          "f1_positive": 0.33993399339933994
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "api_replicate": 1,
+          "accuracy": 0.503,
+          "balanced_accuracy": 0.503,
+          "specificity": 0.998,
+          "policy_positive_recall": 0.008,
+          "f1_positive": 0.015841584158415842
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Minimal",
+          "api_replicate": 2,
+          "accuracy": 0.605,
+          "balanced_accuracy": 0.605,
+          "specificity": 0.988,
+          "policy_positive_recall": 0.222,
+          "f1_positive": 0.35980551053484605
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Blind",
+          "feature_set": "Mercury",
+          "api_replicate": 2,
+          "accuracy": 0.497,
+          "balanced_accuracy": 0.497,
+          "specificity": 0.994,
+          "policy_positive_recall": 0.0,
+          "f1_positive": 0.0
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "api_replicate": 0,
+          "accuracy": 0.761,
+          "balanced_accuracy": 0.761,
+          "specificity": 0.944,
+          "policy_positive_recall": 0.578,
+          "f1_positive": 0.7074663402692778
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "api_replicate": 0,
+          "accuracy": 0.771,
+          "balanced_accuracy": 0.771,
+          "specificity": 0.98,
+          "policy_positive_recall": 0.562,
+          "f1_positive": 0.7104930467762326
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "api_replicate": 1,
+          "accuracy": 0.763,
+          "balanced_accuracy": 0.763,
+          "specificity": 0.944,
+          "policy_positive_recall": 0.582,
+          "f1_positive": 0.7106227106227107
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "api_replicate": 1,
+          "accuracy": 0.777,
+          "balanced_accuracy": 0.777,
+          "specificity": 0.976,
+          "policy_positive_recall": 0.578,
+          "f1_positive": 0.7215980024968789
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Minimal",
+          "api_replicate": 2,
+          "accuracy": 0.763,
+          "balanced_accuracy": 0.763,
+          "specificity": 0.946,
+          "policy_positive_recall": 0.58,
+          "f1_positive": 0.7099143206854345
+        },
+        {
+          "provider": "Claude Sonnet 5",
+          "context": "Memory",
+          "feature_set": "Mercury",
+          "api_replicate": 2,
+          "accuracy": 0.771,
+          "balanced_accuracy": 0.771,
+          "specificity": 0.976,
+          "policy_positive_recall": 0.566,
+          "f1_positive": 0.7119496855345911
+        }
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "corrected_comparisons_sql",
+      "path": "results/report_sources/corrected_research_comparisons_20260825.sql",
+      "query": {
+        "engine": "sqlite3-json1",
+        "language": "sql",
+        "sql": "WITH doc(value) AS (SELECT CAST(readfile('results/research_comparisons_20260825/comparison_metrics.json') AS TEXT)), datasets AS (SELECT j.key AS dataset_id, j.value AS dataset_value FROM doc CROSS JOIN json_each(doc.value, '$.datasets') AS j) SELECT dataset_id, json_array_length(dataset_value) AS row_count FROM datasets ORDER BY dataset_id;",
+        "description": "Audits the normalized datasets recomputed from the corrected final, paired, cross-feature, and sensitivity artifacts.",
+        "executed_at": "2026-08-24T22:31:02Z",
+        "tables_used": [
+          "results/corrected_4e_analysis_gpt56_sonnet5_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_openai_blind_corrected_4e_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_anthropic_blind_corrected_4e_sonnet5_v1.json",
+          "results/session_local_results_source_balanced_5fold_balanced_exclude_censored_corrected_4e_local_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_openai_both_corrected_balanced_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_anthropic_both_corrected_balanced_opus5_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_openai_both_corrected_balanced_mercury3_gpt56_v1.json",
+          "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_anthropic_both_corrected_balanced_mercury3_sonnet5_v1.json",
+          "results/session_cross_feature_pairing_balanced_gpt56_minimal5rep_mercury3rep_v1.json",
+          "results/session_cross_feature_pairing_balanced_sonnet5_minimal5rep_mercury3rep_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_opus5_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_mercury3_gpt56_v1.json",
+          "results/session_paired_local_llm_corrected_balanced_mercury3_sonnet5_v1.json",
+          "results/session_tuple_sensitivity_balanced_mercury3_gpt56_v1.json",
+          "results/session_tuple_sensitivity_balanced_mercury3_sonnet5_v1.json"
+        ],
+        "filters": [
+          "balanced Phase-7",
+          "same 1,000 held-out sessions",
+          "common API replicate indices 0\u20132",
+          "minimal versus Mercury session_sequence"
+        ],
+        "metric_definitions": [
+          "Balanced accuracy = (specificity + policy-positive recall) / 2; it equals accuracy in every balanced test cell.",
+          "Positive-class F1 = 2TP / (2TP + FP + FN).",
+          "Hosted-model estimates are arithmetic means over complete same-input API replicate matrices; replicates measure technical variation, not independent sessions.",
+          "Phase 8 uses first up-to-N extracted packet rows and is a bounded record-prefix sensitivity, not online time-to-alert."
+        ]
+      }
+    }
+  ]
+}

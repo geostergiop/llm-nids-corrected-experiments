@@ -1,0 +1,20 @@
+# Exact direct dependencies for the corrected Phase-7 rerun (Python 3.11).
+# The run-environment manifest additionally records every transitive package.
+anthropic==1.0.0
+beautifulsoup4==4.12.3
+lightgbm==4.6.0
+matplotlib==3.8.3
+numpy==1.26.4
+openai==2.26.0
+pandas==2.2.1
+pytest==9.0.2
+requests==2.31.0
+scapy==2.7.0
+scikit-learn==1.7.2
+scipy==1.12.0
+seaborn==0.13.2
+sentence-transformers==5.3.0
+tabulate==0.10.0
+tiktoken==0.12.0
+tqdm==4.66.2
+xgboost==3.1.3

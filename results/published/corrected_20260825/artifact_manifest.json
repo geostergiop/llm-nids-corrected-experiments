@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "scope": "corrected_phase7_phase8_aggregate_json_only",
+  "generated_at": "2026-08-25",
+  "files": [
+    {
+      "path": "combined_research_results_latex_data.json",
+      "sha256": "2e3356f314f89d6f0ac1170159df9f198228f9d8822beb2011fe9b11f96a31e5"
+    },
+    {
+      "path": "comparison_metrics.json",
+      "sha256": "e891fbf3daf642d21dd2937d300584b44460480e5a4950945c83a03dfec88d4c"
+    },
+    {
+      "path": "experimental_results_balanced_report_artifact.json",
+      "sha256": "448ec43a730afa38269f160e657589971f736d031b2ebe17787428d0b7f42237"
+    },
+    {
+      "path": "experimental_setup_data.json",
+      "sha256": "9275cc04db3aed5c05923025a354783b889ff83b2c2923fc2e0ea4bb3a332286"
+    },
+    {
+      "path": "experimental_setup_report_artifact.json",
+      "sha256": "6cd85b10fae0e66498f73da36b7d6f17ed81555f194c6ead132552bc9b715e76"
+    },
+    {
+      "path": "mercury_vs_local_report_artifact.json",
+      "sha256": "32a2af934f323cec36c6a647603234e3449f5f05b7a395e4ffd93d81d427317d"
+    },
+    {
+      "path": "mercury_vs_minimal_report_artifact.json",
+      "sha256": "71e398799dab4b59cb6eceb75205b5d1c93bd371408d9bd45146bcdabf8a2956"
+    },
+    {
+      "path": "phase8_vs_local_report_artifact.json",
+      "sha256": "e4ba4af8b37ecf3af38c93ea64bec231a1c9c6ae31e398d6ed255d4ce4a3df54"
+    },
+    {
+      "path": "phase8_vs_phase7_report_artifact.json",
+      "sha256": "5cba6a4a20701334e1db56b8a039e0312589ae387bcc1bf38d57a9b4c593e8b8"
+    }
+  ]
+}

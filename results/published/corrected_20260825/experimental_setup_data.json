@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-25T10:58:22Z",
+  "status": "ready",
+  "checks": {
+    "support_audit_status": "pass",
+    "configured_primary_captures": 5,
+    "passing_primary_captures": 5,
+    "post_overlap_eligible_policy_negative": 16377,
+    "post_overlap_eligible_policy_positive": 19463,
+    "uncapped_extracted_packet_rows": 1126305,
+    "uncapped_extracted_sessions": 93422,
+    "long_replay_sessions_excluded": 543,
+    "minimal_mercury_cohort_content_hash_equal": true,
+    "all_hosted_terminal_predictions_valid": true,
+    "logical_decisions": 36800,
+    "http_attempts": 36806
+  },
+  "source_artifacts": [
+    {
+      "source_key": "support_audit",
+      "path": "results/corrected_support_audit_primary_v13_20260821.json",
+      "sha256": "de24f68b9e1a900276bf405f8ba3ab43f06375f6897f5d97a4bfd4acc136edf0",
+      "bytes": 366327,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "minimal_manifest",
+      "path": "results/split_manifests/session_protocol_v4/session_sequence_minimal_source_balanced_5fold_balanced__1d886ff2bc0c.json",
+      "sha256": "22a991b060155a3969a147d571fddfb6c217590190d17c86ff649c97b28213e0",
+      "bytes": 1411495,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "mercury_manifest",
+      "path": "results/split_manifests/session_protocol_v4/session_sequence_mercury_source_balanced_5fold_balanced__15d996f76b3a.json",
+      "sha256": "c2e417e39b28a4b0d6d166161cb6745cb552d86954c1fb730464595f4094750d",
+      "bytes": 1414330,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "phase8_analysis",
+      "path": "results/corrected_4e_analysis_gpt56_sonnet5_v1.json",
+      "sha256": "a051c65b214d75370f05801771ba8e7f2ba46c8ad2fc55834f36302d9da39f00",
+      "bytes": 518114,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "phase8_local",
+      "path": "results/session_local_results_source_balanced_5fold_balanced_exclude_censored_corrected_4e_local_v1.json",
+      "sha256": "70ef23e7af0890da5629eeb71ca98cc0a770a62d9ec5555ca0fac4df6c28d726",
+      "bytes": 38889353,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "minimal_gpt",
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_openai_both_corrected_balanced_gpt56_v1.json",
+      "sha256": "d060b34057b4d54527872c5023860db65e3815d636bbf2f4a909d320bbcf4ade",
+      "bytes": 97665041,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "minimal_sonnet",
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_primary_custom_91ba16f30b_anthropic_both_corrected_balanced_opus5_v1.json",
+      "sha256": "7d8e18e1d309267af99ad484c400fe01f7ad38e7924477509fdccfab018c1925",
+      "bytes": 97388429,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "phase8_gpt",
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_openai_blind_corrected_4e_gpt56_v1.json",
+      "sha256": "a446bd2ab02e06924decbef6ae21a1c1a2ac84896cf99ef5d25f0f34359d521d",
+      "bytes": 21696450,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "phase8_sonnet",
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_corrected_4e_anthropic_blind_corrected_4e_sonnet5_v1.json",
+      "sha256": "a69466d5c44c236961f45a3a4cbbd37f4128869973a27f18b54a9ec6990cc73a",
+      "bytes": 21687300,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "mercury_gpt",
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_openai_both_corrected_balanced_mercury3_gpt56_v1.json",
+      "sha256": "2e2e58b0a48ec6d8e23c5539ee294637e1bfea8fa7b1920901db803043cf85b0",
+      "bytes": 86433684,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "mercury_sonnet",
+      "path": "results/session_llm_results_source_balanced_5fold_balanced_paper_mercury_3rep_anthropic_both_corrected_balanced_mercury3_sonnet5_v1.json",
+      "sha256": "ba7fe8ffc601d8a1bd464d170c1cfc7fce4802ff573d4d970dd86d3c848999d0",
+      "bytes": 86164276,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "local_final",
+      "path": "results/session_local_results_source_balanced_5fold_balanced_exclude_censored_corrected_local_balanced_v1.json",
+      "sha256": "8692216c49c2cae079aea1d3b0bcf7c9390655184105f455bbfea6b840cc2ec9",
+      "bytes": 528886238,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "minimal_environment",
+      "path": "results/reproducibility/corrected_environment_v1.json",
+      "sha256": "7bd0ac5bf08c1d6d731d505076e4d16d50e20f9ed5b3b7fc49d1c6f4725e2fb6",
+      "bytes": 458580,
+      "role": "hardware/runtime evidence only; final provider rows establish model identity"
+    },
+    {
+      "source_key": "mercury_environment",
+      "path": "results/reproducibility/corrected_environment_mercury3_v1.json",
+      "sha256": "7bab309b84273273e3c64b9ab59d5fe7215259fa2dda53dfe8f536f7b8135555",
+      "bytes": 459683,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "config",
+      "path": "configs/config.py",
+      "sha256": "b5f5a0bc5aa685e1986841876f8ce7c58531a5a8e0e3bbad217983cbe9927cf1",
+      "bytes": 35724,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "session_dataset",
+      "path": "src/session_dataset.py",
+      "sha256": "81284ffa4fdcc4252859518eac96f5bf2716f1f4767b0a4fe7639ec372495e35",
+      "bytes": 59478,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "session_splits",
+      "path": "src/session_splits.py",
+      "sha256": "7a7f990cf8e54e7f1217ad43b1e1d0d93335845e1d0e6d4413c583328ffce3b0",
+      "bytes": 46523,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "local_models",
+      "path": "src/classical_ml_v2.py",
+      "sha256": "c73aea1a1f9bc565a8b8d21f5df4cfdc10933c7487547234df718fee9a2b9be6",
+      "bytes": 55541,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "setup_builder",
+      "path": "analysis/build_experimental_setup_report.py",
+      "sha256": "63579f9f4a700e651e4cf2e64781745f9e818c8ba22ec2a49169053ef88d8f9e",
+      "bytes": 45407,
+      "role": "protocol, model, or result evidence"
+    },
+    {
+      "source_key": "setup_source_sql",
+      "path": "results/report_sources/experimental_setup_report.sql",
+      "sha256": "c9e6742e3322c068473fc22f2a878cfccb9b240b26e21ecd770c9732e455eae1",
+      "bytes": 3131,
+      "role": "protocol, model, or result evidence"
+    }
+  ],
+  "datasets": {
+    "headline": [
+      {
+        "key": "captures",
+        "value": 5,
+        "secondary": 5
+      },
+      {
+        "key": "eligible",
+        "value": 35840,
+        "secondary": 543
+      },
+      {
+        "key": "cohort",
+        "value": 6000,
+        "secondary": 1000
+      },
+      {
+        "key": "decisions",
+        "value": 36800,
+        "secondary": 36806
+      }
+    ],
+    "captures": [
+      {
+        "fold": 0,
+        "pcap": "2017-12-18_win2",
+        "mcfp_scenario": "320-1",
+        "scenario_metadata": "CCleanerTrojan",
+        "infected_host": "192.168.1.112",
+        "policy_negative_support": 6036,
+        "policy_positive_support": 1641,
+        "total_eligible_support": 7677
+      },
+      {
+        "fold": 1,
+        "pcap": "2018-04-03_win10",
+        "mcfp_scenario": "344-1",
+        "scenario_metadata": "Access_5.8.88.175",
+        "infected_host": "192.168.1.120",
+        "policy_negative_support": 3016,
+        "policy_positive_support": 237,
+        "total_eligible_support": 3253
+      },
+      {
+        "fold": 2,
+        "pcap": "2018-04-03_win11",
+        "mcfp_scenario": "345-1",
+        "scenario_metadata": "Cobalt",
+        "infected_host": "192.168.1.121",
+        "policy_negative_support": 2697,
+        "policy_positive_support": 250,
+        "total_eligible_support": 2947
+      },
+      {
+        "fold": 3,
+        "pcap": "2018-04-03_win12",
+        "mcfp_scenario": "346-1",
+        "scenario_metadata": "Dridex",
+        "infected_host": "192.168.1.122",
+        "policy_negative_support": 2694,
+        "policy_positive_support": 8022,
+        "total_eligible_support": 10716
+      },
+      {
+        "fold": 4,
+        "pcap": "2021-11-29_win5",
+        "mcfp_scenario": "409-4",
+        "scenario_metadata": "Hancitor",
+        "infected_host": "192.168.1.115",
+        "policy_negative_support": 1934,
+        "policy_positive_support": 9313,
+        "total_eligible_support": 11247
+      }
+    ],
+    "experiment_matrix": [
+      {
+        "study": "Phase 7 minimal whole-record",
+        "observation": "Ordered segment summaries over the complete extracted record",
+        "features": "Minimal (5)",
+        "held_out_sessions": 1000,
+        "per_fold_balance": "100 negative + 100 positive",
+        "prompt_contexts": "Blind; 8-example memory (4/class)",
+        "api_replicates": 5,
+        "decisions_per_provider": 10000,
+        "local_comparators": "RF primary; XGB, LGBM, CART, KNN secondary"
+      },
+      {
+        "study": "Phase 7 Mercury whole-record",
+        "observation": "Ordered segment summaries over the complete extracted record",
+        "features": "Mercury-style (20)",
+        "held_out_sessions": 1000,
+        "per_fold_balance": "100 negative + 100 positive",
+        "prompt_contexts": "Blind; 8-example memory (4/class)",
+        "api_replicates": 3,
+        "decisions_per_provider": 6000,
+        "local_comparators": "RF primary; XGB, LGBM, CART, KNN secondary"
+      },
+      {
+        "study": "Phase 8 bounded prefixes",
+        "observation": "First up to 5, 10, 20, or 50 ordered packet rows",
+        "features": "Minimal raw rows (5)",
+        "held_out_sessions": 200,
+        "per_fold_balance": "20 negative + 20 positive",
+        "prompt_contexts": "Blind only",
+        "api_replicates": 3,
+        "decisions_per_provider": 2400,
+        "local_comparators": "RF on aggregate features from the same observed prefix"
+      }
+    ],
+    "representations": [
+      {
+        "representation": "Minimal",
+        "feature_count": 5,
+        "fields": "Packet size; payload size; payload ratio; size ratio to previous packet; inter-arrival time",
+        "serialization": "Phase 7: ordered session summaries for hosted models and aggregate profiles for local models. Phase 8: raw packet rows for hosted models and prefix-derived aggregate profiles for RF"
+      },
+      {
+        "representation": "Mercury-style",
+        "feature_count": 20,
+        "fields": "Outgoing direction; direction change; TCP; UDP; encrypted-session hint; source, destination, and service ports; source/destination well-known and ephemeral-port flags; TLS, DNS, and Web service-port flags; normalized packet position; elapsed time; log inter-arrival time; packet-size delta; payload-size delta",
+        "serialization": "Phase 7 only: ordered session summaries for hosted models and aggregate profiles for local models"
+      },
+      {
+        "representation": "Phase 8 raw prefix",
+        "feature_count": 5,
+        "fields": "The five minimal fields for each observed packet row",
+        "serialization": "Nested raw rows from the first min(N, extracted-record length) packets; N and record-end status hidden from the LLM"
+      }
+    ],
+    "algorithms": [
+      {
+        "system": "Random Forest (RF)",
+        "type": "Local",
+        "configuration": "300 trees; seed 42; primary comparator"
+      },
+      {
+        "system": "XGBoost (XGB)",
+        "type": "Local",
+        "configuration": "At most 300 trees; depth 6; learning rate 0.05; row and column subsampling 0.8; 30-round early stopping"
+      },
+      {
+        "system": "LightGBM (LGBM)",
+        "type": "Local",
+        "configuration": "At most 300 trees; 31 leaves; learning rate 0.05; row and column subsampling 0.8; 30-round early stopping"
+      },
+      {
+        "system": "CART",
+        "type": "Local",
+        "configuration": "DecisionTreeClassifier defaults; seed 42"
+      },
+      {
+        "system": "5-NN",
+        "type": "Local",
+        "configuration": "Euclidean distance; k=5; standardized inputs"
+      },
+      {
+        "system": "GPT-5.6 Sol",
+        "type": "Hosted",
+        "configuration": "OpenAI Responses API; medium reasoning; low verbosity; schema-constrained JSON"
+      },
+      {
+        "system": "Claude Sonnet 5",
+        "type": "Hosted",
+        "configuration": "Anthropic Messages API; adaptive thinking; medium effort; schema-constrained JSON"
+      }
+    ],
+    "phase8_availability": [
+      {
+        "up_to_packets": 5,
+        "records_reaching_budget": 200,
+        "records_shorter_than_budget": 0,
+        "reaches_budget_rate": 1.0
+      },
+      {
+        "up_to_packets": 10,
+        "records_reaching_budget": 95,
+        "records_shorter_than_budget": 105,
+        "reaches_budget_rate": 0.475
+      },
+      {
+        "up_to_packets": 20,
+        "records_reaching_budget": 44,
+        "records_shorter_than_budget": 156,
+        "reaches_budget_rate": 0.22
+      },
+      {
+        "up_to_packets": 50,
+        "records_reaching_budget": 9,
+        "records_shorter_than_budget": 191,
+        "reaches_budget_rate": 0.045
+      }
+    ],
+    "cost_ledger": [
+      {
+        "study": "Phase 7 minimal whole-record",
+        "provider": "OpenAI",
+        "model": "gpt-5.6-sol",
+        "contexts": "Blind + memory",
+        "api_replicates": 5,
+        "logical_decisions": 10000,
+        "unique_sessions": 1000,
+        "http_attempts": 10000,
+        "known_input_tokens": 11915290,
+        "known_output_tokens": 1158120,
+        "known_total_tokens": 13073410,
+        "usage_complete_decisions": 10000,
+        "usage_coverage": 1.0,
+        "usage_coverage_display": "10,000/10,000 (100.00%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 7 minimal whole-record",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-5",
+        "contexts": "Blind + memory",
+        "api_replicates": 5,
+        "logical_decisions": 10000,
+        "unique_sessions": 1000,
+        "http_attempts": 10003,
+        "known_input_tokens": 21072730,
+        "known_output_tokens": 636870,
+        "known_total_tokens": 21709600,
+        "usage_complete_decisions": 9997,
+        "usage_coverage": 0.9997,
+        "usage_coverage_display": "9,997/10,000 (99.97%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 7 Mercury whole-record",
+        "provider": "OpenAI",
+        "model": "gpt-5.6-sol",
+        "contexts": "Blind + memory",
+        "api_replicates": 3,
+        "logical_decisions": 6000,
+        "unique_sessions": 1000,
+        "http_attempts": 6001,
+        "known_input_tokens": 13832052,
+        "known_output_tokens": 867153,
+        "known_total_tokens": 14699205,
+        "usage_complete_decisions": 5999,
+        "usage_coverage": 0.9998333333333334,
+        "usage_coverage_display": "5,999/6,000 (99.98%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 7 Mercury whole-record",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-5",
+        "contexts": "Blind + memory",
+        "api_replicates": 3,
+        "logical_decisions": 6000,
+        "unique_sessions": 1000,
+        "http_attempts": 6002,
+        "known_input_tokens": 22549746,
+        "known_output_tokens": 465689,
+        "known_total_tokens": 23015435,
+        "usage_complete_decisions": 5998,
+        "usage_coverage": 0.9996666666666667,
+        "usage_coverage_display": "5,998/6,000 (99.97%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 8 bounded prefixes",
+        "provider": "OpenAI",
+        "model": "gpt-5.6-sol",
+        "contexts": "Blind",
+        "api_replicates": 3,
+        "logical_decisions": 2400,
+        "unique_sessions": 200,
+        "http_attempts": 2400,
+        "known_input_tokens": 1305801,
+        "known_output_tokens": 387265,
+        "known_total_tokens": 1693066,
+        "usage_complete_decisions": 2400,
+        "usage_coverage": 1.0,
+        "usage_coverage_display": "2,400/2,400 (100.00%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 8 bounded prefixes",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-5",
+        "contexts": "Blind",
+        "api_replicates": 3,
+        "logical_decisions": 2400,
+        "unique_sessions": 200,
+        "http_attempts": 2400,
+        "known_input_tokens": 2354091,
+        "known_output_tokens": 156689,
+        "known_total_tokens": 2510780,
+        "usage_complete_decisions": 2400,
+        "usage_coverage": 1.0,
+        "usage_coverage_display": "2,400/2,400 (100.00%)",
+        "reported_cost_usd": "________________"
+      }
+    ],
+    "workload": [
+      {
+        "study": "Phase 7 minimal whole-record",
+        "provider": "OpenAI",
+        "model": "gpt-5.6-sol",
+        "contexts": "Blind + memory",
+        "api_replicates": 5,
+        "logical_decisions": 10000,
+        "unique_sessions": 1000,
+        "http_attempts": 10000,
+        "known_input_tokens": 11915290,
+        "known_output_tokens": 1158120,
+        "known_total_tokens": 13073410,
+        "usage_complete_decisions": 10000,
+        "usage_coverage": 1.0,
+        "usage_coverage_display": "10,000/10,000 (100.00%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 7 minimal whole-record",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-5",
+        "contexts": "Blind + memory",
+        "api_replicates": 5,
+        "logical_decisions": 10000,
+        "unique_sessions": 1000,
+        "http_attempts": 10003,
+        "known_input_tokens": 21072730,
+        "known_output_tokens": 636870,
+        "known_total_tokens": 21709600,
+        "usage_complete_decisions": 9997,
+        "usage_coverage": 0.9997,
+        "usage_coverage_display": "9,997/10,000 (99.97%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 7 Mercury whole-record",
+        "provider": "OpenAI",
+        "model": "gpt-5.6-sol",
+        "contexts": "Blind + memory",
+        "api_replicates": 3,
+        "logical_decisions": 6000,
+        "unique_sessions": 1000,
+        "http_attempts": 6001,
+        "known_input_tokens": 13832052,
+        "known_output_tokens": 867153,
+        "known_total_tokens": 14699205,
+        "usage_complete_decisions": 5999,
+        "usage_coverage": 0.9998333333333334,
+        "usage_coverage_display": "5,999/6,000 (99.98%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 7 Mercury whole-record",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-5",
+        "contexts": "Blind + memory",
+        "api_replicates": 3,
+        "logical_decisions": 6000,
+        "unique_sessions": 1000,
+        "http_attempts": 6002,
+        "known_input_tokens": 22549746,
+        "known_output_tokens": 465689,
+        "known_total_tokens": 23015435,
+        "usage_complete_decisions": 5998,
+        "usage_coverage": 0.9996666666666667,
+        "usage_coverage_display": "5,998/6,000 (99.97%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 8 bounded prefixes",
+        "provider": "OpenAI",
+        "model": "gpt-5.6-sol",
+        "contexts": "Blind",
+        "api_replicates": 3,
+        "logical_decisions": 2400,
+        "unique_sessions": 200,
+        "http_attempts": 2400,
+        "known_input_tokens": 1305801,
+        "known_output_tokens": 387265,
+        "known_total_tokens": 1693066,
+        "usage_complete_decisions": 2400,
+        "usage_coverage": 1.0,
+        "usage_coverage_display": "2,400/2,400 (100.00%)",
+        "reported_cost_usd": "________________"
+      },
+      {
+        "study": "Phase 8 bounded prefixes",
+        "provider": "Anthropic",
+        "model": "claude-sonnet-5",
+        "contexts": "Blind",
+        "api_replicates": 3,
+        "logical_decisions": 2400,
+        "unique_sessions": 200,
+        "http_attempts": 2400,
+        "known_input_tokens": 2354091,
+        "known_output_tokens": 156689,
+        "known_total_tokens": 2510780,
+        "usage_complete_decisions": 2400,
+        "usage_coverage": 1.0,
+        "usage_coverage_display": "2,400/2,400 (100.00%)",
+        "reported_cost_usd": "________________"
+      }
+    ],
+    "environment": [
+      {
+        "component": "Execution host",
+        "configuration": "Apple M2; 16 GB unified memory; 8 logical CPUs"
+      },
+      {
+        "component": "Operating system",
+        "configuration": "macOS 26.6 (frozen runtime records 26.6.2, arm64)"
+      },
+      {
+        "component": "Python",
+        "configuration": "CPython 3.11.8"
+      },
+      {
+        "component": "Core numeric stack",
+        "configuration": "NumPy 1.26.4; pandas 2.2.1; SciPy 1.12.0; scikit-learn 1.7.2"
+      },
+      {
+        "component": "Boosting libraries",
+        "configuration": "XGBoost 3.1.3; LightGBM 4.6.0"
+      },
+      {
+        "component": "Hosted execution",
+        "configuration": "LLM inference executed by OpenAI/Anthropic APIs; the M2 host performed orchestration, preprocessing, local fitting, and evaluation"
+      }
+    ]
+  }
+}
